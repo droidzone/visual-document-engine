@@ -9,6 +9,8 @@ from vde.diagnostics import hash_canonical
 GENERATED_BY = "reference-interpreter"
 LLT_IR_VERSION = "1.0.0"
 LLT_STAGE_VERSION = "2.0.0"
+RSM_IR_VERSION = "1.0.0"
+RSM_STAGE_VERSION = "3.0.0"
 SPECIFICATION_VERSION = "1.0"
 
 

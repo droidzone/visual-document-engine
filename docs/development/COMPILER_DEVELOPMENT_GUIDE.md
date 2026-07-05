@@ -46,7 +46,7 @@ These gates must remain **independent**. Do not skip acceptance review because t
 | 1 Document | RFC-001 | **Frozen** |
 | 2 LLT | RFC-002 | **Frozen** — [acceptance review](./STAGE2_ACCEPTANCE_REVIEW.md), [ADR-017](../../specification/phase-0/adr/ADR-017-overlay-metadata-resolution-policy.md) |
 | 2.5 LLT conformance | — | Complete — [exit criteria](./STAGE2_5_EXIT_CRITERIA.md) |
-| 3 RSM | RFC-003 | **Not started** — development on `stage3-rsm` after freeze |
+| 3 RSM | RFC-003 | **In progress** on `stage3-rsm` — bootstrap only |
 | 4+ | RFC-004–006 | Not authorized |
 
 **Feature complete** means: no new functionality; only bug fixes, conformance improvements, and performance improvements.

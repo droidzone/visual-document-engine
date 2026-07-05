@@ -7,7 +7,7 @@
 |-------|-----|:--------------:|:-----------:|--------|
 | Document | [RFC-001](../../specification/rfcs/RFC-001-document-schema/) | ✅ | ✅ | **Frozen** |
 | LLT | [RFC-002](../../specification/rfcs/RFC-002-layout-model/) | ✅ | ✅ (29 cases) | **Frozen** |
-| RSM | [RFC-003](../../specification/rfcs/RFC-003-style-model/) | ⏳ | ⏳ | Not started |
+| RSM | [RFC-003](../../specification/rfcs/RFC-003-style-model/) | ⏳ Bootstrap | ⏳ | In progress (`stage3-rsm`) |
 | RSMo | [RFC-004](../../specification/rfcs/RFC-004-spatial-model/) | ⏳ | ⏳ | Not started |
 | RCM | [RFC-005](../../specification/rfcs/RFC-005-constraint-model/) | ⏳ | ⏳ | Not started |
 | RGM | RFC-006 (partial) | ⏳ | ⏳ | Not started |
