@@ -1,0 +1,14 @@
+{
+  "id": "validation.invalid-parent",
+  "category": "validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Overlay container nested under flow container is forbidden.",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "LAYOUT_INVALID_NESTING"
+  ]
+}

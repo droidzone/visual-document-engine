@@ -1,0 +1,14 @@
+{
+  "id": "validation.overlay-misuse",
+  "category": "validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Non-overlay element under overlay container is rejected.",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "LLT-005"
+  ]
+}

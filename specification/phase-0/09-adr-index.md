@@ -45,15 +45,18 @@ Template: [ADR-TEMPLATE.md](./ADR-TEMPLATE.md)
 
 ## Future ADRs (017+)
 
-Propose via PR. Suggested topics:
+| ADR | Topic | Status |
+|-----|-------|--------|
+| [ADR-017](./adr/ADR-017-overlay-metadata-resolution-policy.md) | Overlay metadata resolution (Stage 2 LLT) | Accepted |
+
+Suggested topics for ADR-018+:
 
 | Proposed | Topic |
 |----------|-------|
-| ADR-016 | RGM schema normative definition |
-| ADR-017 | Canonical JSON policy for golden IR tests |
-| ADR-018 | Coordinate space normalization (editor top-left vs PDF bottom-left) |
-| ADR-019 | Golden PDF tolerance policy (secondary renderer tests) |
-| ADR-020 | Command history vs CRDT for collaboration |
+| ADR-018 | Canonical JSON policy for golden IR tests |
+| ADR-019 | Coordinate space normalization (editor top-left vs PDF bottom-left) |
+| ADR-020 | Golden PDF tolerance policy (secondary renderer tests) |
+| ADR-021 | Command history vs CRDT for collaboration |
 
 ---
 

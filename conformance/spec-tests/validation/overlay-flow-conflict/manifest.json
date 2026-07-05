@@ -1,0 +1,15 @@
+{
+  "id": "validation.overlay-flow-conflict",
+  "category": "validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Element with overlay.enabled and flow != none is rejected.",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "VAL-008",
+    "LAYOUT_OVERLAY_FLOW_CONFLICT"
+  ]
+}

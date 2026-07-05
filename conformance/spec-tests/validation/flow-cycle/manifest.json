@@ -1,0 +1,14 @@
+{
+  "id": "validation.flow-cycle",
+  "category": "validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Child-reference cycle detected at LLT build (LAYOUT_FLOW_CYCLE).",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "LAYOUT_FLOW_CYCLE"
+  ]
+}

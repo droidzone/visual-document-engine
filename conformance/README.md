@@ -12,43 +12,42 @@
 ```
 conformance/
   README.md
-  spec-tests/
-    001-minimal/
-      source.json              ← RFC-001 document input
-    002-flow/
-    003-overlay/
-    ...
-  golden/
-    001-minimal/
-      llt.json                 ← expected IR-1 (pending)
-      rsm.json                 ← expected IR-2
-      rsmo.json                ← expected IR-3
-      rcm.json                 ← expected IR-4
-      rgm.json                 ← expected IR-5
-      rm.json                  ← expected IR-6 Render Model
+  fixtures/                    ← real-world corpus (promote to spec-tests)
+    myopip/
+    invoices/
+    certificates/
+    lab_reports/
+  spec-tests/                  ← behavioral golden IR cases
+    document/minimal/
+      source.json
+      manifest.json
+      expected_normalized.json
+      expected_llt.json
+    containers/
+    ordering/
+    migration/
+    validation/
+    regression/
 ```
+
+Each case includes `source.json`, `manifest.json`, and golden IR files referenced by the manifest.
 
 ---
 
-## CI gate
+## Running
 
-```
-conformance/spec-tests/<case>/source.json
-    ↓  implementations/reference-interpreter (or any conforming compiler)
-    ↓  compare each stage to conformance/golden/<case>/*.json
-    PASS / FAIL
-```
-
-**Renderer tests run only after IR gate passes.**
-
----
-
-## Running (planned)
+From `implementations/reference-interpreter/`:
 
 ```bash
-conformance run                    # all cases
-conformance run 001-minimal        # single case
-conformance run --stage rm         # one IR stage across cases
+pip install -e .
+pytest tests/test_stage2_llt.py   # all LLT conformance cases
+pytest                            # full suite (Stage 1 + Stage 2)
+```
+
+Regenerate goldens after intentional compiler changes:
+
+```bash
+PYTHONPATH=. python tests/generate_llt_fixtures.py
 ```
 
 ---
@@ -64,17 +63,16 @@ Target: **dozens → hundreds** of cases.
 
 ---
 
-## Case catalog (planned)
+## Case catalog (Stage 2.5)
 
-| Case | Focus |
-|------|-------|
-| 001-minimal | Smallest valid document |
-| 002-flow | Vertical flow sequence |
-| 003-overlay | Overlay + repeat |
-| 004-groups | Selection groups (non-render) |
-| 005-prescription | MyOPIP migration prescription |
-| 006-image | Image fit/crop |
-| 007-multi-page | Multiple pages |
+| Category | Cases | Focus |
+|----------|-------|-------|
+| `document/` | 4 | minimal, empty, single-page, multi-page |
+| `containers/` | 8 | flow, overlay, flex, grid, nesting |
+| `ordering/` | 4 | flow_sequence, child order stability |
+| `migration/` | 4 | MyOPIP-style patterns |
+| `validation/` | 8 | LAYOUT_* and VAL-* failure cases |
+| **Total** | **29** | Manifest-driven pytest discovery |
 
 ---
 

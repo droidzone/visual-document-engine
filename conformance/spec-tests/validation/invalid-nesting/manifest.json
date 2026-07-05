@@ -1,0 +1,14 @@
+{
+  "id": "validation.invalid-nesting",
+  "category": "validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Flow container nested under overlay container emits LAYOUT_FLOW_IN_OVERLAY.",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "LAYOUT_FLOW_IN_OVERLAY"
+  ]
+}

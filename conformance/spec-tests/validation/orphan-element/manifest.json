@@ -1,0 +1,14 @@
+{
+  "id": "validation.orphan-element",
+  "category": "validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Element declared but not linked in container children must fail.",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "LAYOUT_ELEMENT_ORPHAN"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "validation.grid-unplaced-child",
+  "category": "validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Grid child without cell assignment emits LAYOUT_GRID_UNPLACED_CHILD.",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "LAYOUT_GRID_UNPLACED_CHILD"
+  ]
+}

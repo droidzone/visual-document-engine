@@ -1,0 +1,15 @@
+{
+  "id": "containers.empty-flow",
+  "category": "containers",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Flow container with no children triggers LAYOUT_CONTAINER_EMPTY warning.",
+  "status": "required",
+  "expected_ir": "LLT",
+  "stages": {
+    "llt": "expected_llt.json",
+    "normalized": "expected_normalized.json"
+  }
+}

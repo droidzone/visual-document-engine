@@ -1,0 +1,14 @@
+{
+  "id": "validation.flow-sequence-mismatch",
+  "category": "validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "flow_sequence referencing unknown element fails validation.",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "VAL-007"
+  ]
+}

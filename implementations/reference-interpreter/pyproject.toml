@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vde-reference-interpreter"
+version = "0.1.0"
+description = "Canonical VDE document compiler — reference interpreter"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+vde = "vde.cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vde"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

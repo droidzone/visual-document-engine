@@ -1,0 +1,14 @@
+{
+  "id": "validation.duplicate-element",
+  "category": "validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Same element referenced in two containers must fail with LAYOUT_ELEMENT_DUPLICATE.",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "LAYOUT_ELEMENT_DUPLICATE"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "containers.multiple-overlays",
+  "category": "containers",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Multiple overlay layers (header and footer) with flow body.",
+  "status": "required",
+  "expected_ir": "LLT",
+  "stages": {
+    "llt": "expected_llt.json",
+    "normalized": "expected_normalized.json"
+  }
+}
