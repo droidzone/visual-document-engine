@@ -1,0 +1,17 @@
+{
+  "id": "rsm.tokens.unused-token",
+  "category": "rsm/tokens",
+  "rfc": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "purpose": "Unused catalog token produces STYLE_UNUSED_TOKEN warning only.",
+  "expected_ir": "RSM",
+  "stages": {
+    "llt": "expected_llt.json",
+    "rsm": "expected_rsm.json"
+  },
+  "status": "required",
+  "token_catalog": "token_catalog.json"
+}

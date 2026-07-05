@@ -55,6 +55,30 @@ def canonical_bytes(data: Any) -> bytes:
     return canonical_dumps(data).encode("utf-8")
 
 
+# Release metadata in IR manifest — excluded when verifying immutable golden corpora
+# across interpreter version bumps (golden-v1 frozen at v0.2 / compiler 0.1.0).
+GOLDEN_COMPARE_EXCLUDE_MANIFEST_KEYS: frozenset[str] = frozenset({"compiler_version"})
+
+
+def ir_for_golden_compare(ir: dict[str, Any]) -> dict[str, Any]:
+    """Strip release metadata before comparing against a frozen golden corpus."""
+    normalized = canonicalize(ir)
+    manifest = normalized.get("manifest")
+    if isinstance(manifest, dict):
+        normalized["manifest"] = {
+            key: value
+            for key, value in manifest.items()
+            if key not in GOLDEN_COMPARE_EXCLUDE_MANIFEST_KEYS
+        }
+    return normalized
+
+
+def golden_ir_equal(actual: dict[str, Any], expected: dict[str, Any]) -> bool:
+    return canonical_bytes(ir_for_golden_compare(actual)) == canonical_bytes(
+        ir_for_golden_compare(expected)
+    )
+
+
 def _dumps_compact(value: Any) -> str:
     if value is None:
         return "null"

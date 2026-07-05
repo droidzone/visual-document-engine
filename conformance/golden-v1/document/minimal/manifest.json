@@ -1,0 +1,15 @@
+{
+  "id": "document.minimal",
+  "category": "document",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Smallest valid document produces deterministic LLT with flow child under absolute root.",
+  "status": "required",
+  "expected_ir": "LLT",
+  "stages": {
+    "llt": "expected_llt.json",
+    "normalized": "expected_normalized.json"
+  }
+}

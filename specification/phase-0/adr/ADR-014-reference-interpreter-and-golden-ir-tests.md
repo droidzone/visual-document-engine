@@ -135,8 +135,8 @@ Production core code gate (ADR-011) is amended: **Reference Interpreter + initia
 ## References
 
 - [SPECIFICATION.md](../../SPECIFICATION.md)
-- [implementations/reference-interpreter/README.md](../../implementations/reference-interpreter/README.md)
-- [spec-tests/README.md](../../spec-tests/README.md)
+- [implementations/reference-interpreter/README.md](../../../implementations/reference-interpreter/README.md)
+- [conformance/README.md](../../../conformance/README.md)
 - ADR-001 Render Tree IR
 - ADR-007 Deterministic Rendering
 - ADR-013 Specification v1.0 Freeze

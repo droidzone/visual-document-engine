@@ -1,0 +1,15 @@
+{
+  "id": "containers.deep-nesting",
+  "category": "containers",
+  "rfc": [
+    "RFC-001",
+    "RFC-002"
+  ],
+  "purpose": "Three-level container hierarchy (absolute \u2192 flow \u2192 absolute).",
+  "status": "required",
+  "expected_ir": "LLT",
+  "stages": {
+    "llt": "expected_llt.json",
+    "normalized": "expected_normalized.json"
+  }
+}

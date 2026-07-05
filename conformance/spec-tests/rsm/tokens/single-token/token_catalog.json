@@ -1,0 +1,15 @@
+{
+  "catalog_version": "1.0.0",
+  "catalog_id": "conformance-default",
+  "source": "conformance/fixtures/token-catalogs/default.json",
+  "tokens": {
+    "font.body": { "value": "Helvetica" },
+    "text.primary": { "value": "#333333" },
+    "BodyText": { "value": "#222222" },
+    "PrimaryText": { "token": "BodyText" },
+    "HeadingLarge": { "value": "20pt" },
+    "font.heading": { "token": "HeadingLarge" },
+    "BorderMuted": { "value": "#cccccc" },
+    "UnusedToken": { "value": "#999999" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "rsm.composition.override-inherited",
+  "category": "rsm/composition",
+  "rfc": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "purpose": "Edge: inline overrides inherited property.",
+  "expected_ir": "RSM",
+  "stages": {
+    "llt": "expected_llt.json",
+    "rsm": "expected_rsm.json"
+  },
+  "status": "required"
+}

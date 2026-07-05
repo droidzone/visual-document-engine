@@ -58,7 +58,16 @@ class Compiler:
         report = DiagnosticsReport(stages=[result.diagnostics])
         return CompileResult(stage="document", output=result.output, report=report)
 
-    def compile(self, document: dict[str, Any], *, target: StageName) -> CompileResult:
+    def compile(
+        self,
+        document: dict[str, Any],
+        *,
+        target: StageName,
+        debug_style_origins: bool = False,
+        debug_token_provenance: bool = False,
+        debug_composition_trace: bool = False,
+        token_catalog: dict[str, Any] | None = None,
+    ) -> CompileResult:
         if target not in STAGE_ORDER:
             raise ValueError(f"Unknown stage: {target}")
 
@@ -90,8 +99,17 @@ class Compiler:
             return CompileResult(stage="llt", output=None, report=report, artifacts=artifacts)
         artifacts["llt"] = llt_result.output
 
-        # Stage 3: RSM
-        rsm_result = self._rsm_stage.execute(normalized)
+        # Stage 3: RSM (requires LLT)
+        rsm_result = self._rsm_stage.execute(
+            {
+                "document": normalized,
+                "llt": llt_result.output,
+                "debug_style_origins": debug_style_origins,
+                "debug_token_provenance": debug_token_provenance,
+                "debug_composition_trace": debug_composition_trace,
+                "token_catalog": token_catalog,
+            }
+        )
         report.stages.append(rsm_result.diagnostics)
         if target == "rsm":
             return CompileResult(stage="rsm", output=rsm_result.output, report=report, artifacts=artifacts)

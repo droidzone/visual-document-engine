@@ -20,7 +20,7 @@ The project transitions from **architecture design** to **engineering execution*
 
 Contains: Phase 0, RFC-001–006, Architecture Validation, Pipeline Specification, Conformance model, ADRs 001–016.
 
-Manifest: [SPECIFICATION.md](../SPECIFICATION.md) — status **Complete**.
+Manifest: [SPECIFICATION.md](../../SPECIFICATION.md) — status **Complete**.
 
 Amendments to frozen semantics require **ADR** → Specification v1.1.
 
@@ -30,7 +30,7 @@ All contributors (human and AI) MUST operate as **compiler engineers**:
 
 > **The specification is normative. Faithfully implement it. If the specification appears incomplete or contradictory, stop and propose an ADR. Do not invent architecture.**
 
-See [COMPILER_ENGINEER.md](../docs/COMPILER_ENGINEER.md).
+See [COMPILER_ENGINEER.md](../../../docs/COMPILER_ENGINEER.md).
 
 ### 3. Implementation order (revised)
 
@@ -86,7 +86,7 @@ No new semantic RFCs until implementation proves a limitation. RFC-007+ resume v
 
 ## References
 
-- [SPECIFICATION.md](../SPECIFICATION.md)
-- [COMPILER_ENGINEER.md](../docs/COMPILER_ENGINEER.md)
-- [IMPLEMENTATION_ROADMAP.md](../docs/IMPLEMENTATION_ROADMAP.md)
+- [SPECIFICATION.md](../../SPECIFICATION.md)
+- [COMPILER_ENGINEER.md](../../../docs/COMPILER_ENGINEER.md)
+- [IMPLEMENTATION_ROADMAP.md](../../../docs/IMPLEMENTATION_ROADMAP.md)
 - ADR-013, ADR-014, ADR-015

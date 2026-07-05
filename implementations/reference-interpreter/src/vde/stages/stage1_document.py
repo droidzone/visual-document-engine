@@ -7,6 +7,7 @@ from typing import Any
 from vde.diagnostics import Diagnostic, StageDiagnostics, StageTimer, hash_canonical
 from vde.io.json_io import canonicalize
 from vde.stages.base import CompilerStage, StageResult
+from vde.stages.document_stats import count_document_objects
 from vde.validators.rfc001 import validate_document
 
 
@@ -34,6 +35,16 @@ class DocumentStage(CompilerStage[dict[str, Any], dict[str, Any]]):
 
             normalized = normalize_document(model)
             diagnostics.output_hash = hash_canonical(normalized)
+            input_counts = count_document_objects(model)
+            output_counts = count_document_objects(normalized)
+            diagnostics.stats = {
+                "input_pages": input_counts["pages"],
+                "input_containers": input_counts["containers"],
+                "input_elements": input_counts["elements"],
+                "output_pages": output_counts["pages"],
+                "output_containers": output_counts["containers"],
+                "output_elements": output_counts["elements"],
+            }
             diagnostics.add(
                 Diagnostic(
                     category="validation",

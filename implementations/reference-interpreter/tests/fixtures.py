@@ -164,8 +164,9 @@ def text_element(
     *,
     in_flow: bool = True,
     overlay: bool = False,
+    style: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    return {
+    el = {
         "id": element_id,
         "plugin_type": "text_block",
         "page_id": page_id,
@@ -176,7 +177,7 @@ def text_element(
             "constraints": [],
             "z_index": 0,
         },
-        "style": {},
+        "style": style if style is not None else {},
         "behavior": {
             "visibility": {"mode": "always"},
             "locked": False,
@@ -192,6 +193,39 @@ def text_element(
         },
         "extensions": {},
     }
+    return el
+
+
+def with_container_style(container: dict[str, Any], style: dict[str, Any]) -> dict[str, Any]:
+    """Attach RFC-003 extensions.style inheritance context to a container."""
+    updated = copy.deepcopy(container)
+    extensions = updated.setdefault("extensions", {})
+    if isinstance(extensions, dict):
+        extensions["style"] = copy.deepcopy(style)
+    return updated
+
+
+def with_style_catalog(document: dict[str, Any], entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """Attach RFC-003 extensions.style_catalog to document."""
+    updated = copy.deepcopy(document)
+    extensions = updated.setdefault("extensions", {})
+    if isinstance(extensions, dict):
+        extensions["style_catalog"] = copy.deepcopy(entries)
+    return updated
+
+
+def text_element_with_style_ref(
+    element_id: str,
+    page_id: str,
+    container_id: str,
+    *,
+    style_ref: str,
+    style_overrides: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    style: dict[str, Any] = {"style_ref": style_ref}
+    if style_overrides:
+        style.update(copy.deepcopy(style_overrides))
+    return text_element(element_id, page_id, container_id, style=style)
 
 
 def page(page_id: str, root_container_id: str) -> dict[str, Any]:

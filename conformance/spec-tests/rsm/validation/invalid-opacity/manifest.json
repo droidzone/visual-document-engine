@@ -1,0 +1,16 @@
+{
+  "id": "rsm.validation.invalid-opacity",
+  "category": "rsm/validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "purpose": "Opacity outside [0,1] produces STYLE_INVALID_VALUE without repair.",
+  "expected_ir": "RSM",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "STYLE_INVALID_VALUE"
+  ]
+}

@@ -7,7 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from vde.cli.inspect import render_llt_tree
+from vde.cli.inspect import render_llt_tree, render_rsm_inheritance_tree
+from vde.cli.snapshot import default_snapshot_dir, write_snapshot
 from vde.compiler import STAGE_ORDER, Compiler
 from vde.io.json_io import canonical_dumps, load_json, write_json
 
@@ -36,6 +37,26 @@ def main(argv: list[str] | None = None) -> int:
     compile_parser.add_argument("-o", "--output", type=Path, help="Output path (default: stdout)")
     compile_parser.add_argument("--report", type=Path, help="Write diagnostics JSON to file")
     compile_parser.add_argument("--verbose", action="store_true", help="Print stage diagnostics summary")
+    compile_parser.add_argument(
+        "--debug-style-origins",
+        action="store_true",
+        help="Include style_origin debug metadata in RSM output (non-golden)",
+    )
+    compile_parser.add_argument(
+        "--debug-composition-trace",
+        action="store_true",
+        help="Include composition_trace debug metadata (non-golden; snapshot writes composition_trace.json)",
+    )
+    compile_parser.add_argument(
+        "--debug-token-provenance",
+        action="store_true",
+        help="Include token_provenance debug metadata in RSM output (non-golden)",
+    )
+    compile_parser.add_argument(
+        "--token-catalog",
+        type=Path,
+        help="External token catalog JSON (Stage 3.4 — required when style uses tokens)",
+    )
 
     inspect_parser = subparsers.add_parser("inspect", help="Inspect compiler IR output")
     inspect_parser.add_argument("document", type=Path)
@@ -44,6 +65,23 @@ def main(argv: list[str] | None = None) -> int:
         default="llt",
         choices=list(STAGE_ORDER),
         help="Pipeline stage to inspect (default: llt)",
+    )
+
+    snapshot_parser = subparsers.add_parser(
+        "snapshot",
+        help="Write full compiler snapshot directory (document → IRs + report)",
+    )
+    snapshot_parser.add_argument("document", type=Path)
+    snapshot_parser.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        help="Output directory (default: snapshot/ beside document)",
+    )
+    snapshot_parser.add_argument(
+        "--debug-composition-trace",
+        action="store_true",
+        help="Write composition_trace.json to snapshot (debug only)",
     )
 
     args = parser.parse_args(argv)
@@ -70,7 +108,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "compile":
-        result = compiler.compile(document, target=args.stage)
+        token_catalog = None
+        catalog_path = getattr(args, "token_catalog", None)
+        if catalog_path is not None:
+            token_catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        result = compiler.compile(
+            document,
+            target=args.stage,
+            debug_style_origins=getattr(args, "debug_style_origins", False),
+            debug_token_provenance=getattr(args, "debug_token_provenance", False),
+            debug_composition_trace=getattr(args, "debug_composition_trace", False),
+            token_catalog=token_catalog,
+        )
         _write_report(getattr(args, "report", None), result.report.to_dict())
         if result.output is None:
             _print_errors(result.report)
@@ -91,9 +140,28 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         if target == "llt":
             print(render_llt_tree(result.output))
+        elif target == "rsm":
+            print(
+                render_rsm_inheritance_tree(
+                    document=result.artifacts.get("normalized_document", document),
+                    llt=result.artifacts["llt"],
+                    rsm=result.output,
+                )
+            )
         else:
             print(json.dumps(result.report.to_dict(), indent=2))
         return 0
+
+    if args.command == "snapshot":
+        out_dir = args.output if args.output is not None else default_snapshot_dir(args.document)
+        code = write_snapshot(
+            document,
+            output_dir=out_dir,
+            raw_bytes=raw_bytes,
+            debug_composition_trace=getattr(args, "debug_composition_trace", False),
+        )
+        print(str(out_dir.resolve()))
+        return code
 
     return 2
 
@@ -125,17 +193,17 @@ def _print_stage_summary(result) -> None:
     for stage_diag in result.report.stages:
         if stage_diag.stage != result.stage:
             continue
-        print(f"Stage: {stage_diag.stage}", file=sys.stderr)
-        if stage_diag.input_hash:
-            print(f"  input_hash:  {stage_diag.input_hash}", file=sys.stderr)
-        if stage_diag.output_hash:
-            print(f"  output_hash: {stage_diag.output_hash}", file=sys.stderr)
+        print(f"Stage {stage_diag.stage}", file=sys.stderr)
         if stage_diag.stats:
             for key, value in stage_diag.stats.items():
-                print(f"  {key}: {value}", file=sys.stderr)
-        if stage_diag.warnings:
-            print(f"  warnings: {len(stage_diag.warnings)}", file=sys.stderr)
-        print(f"  elapsed_ms: {stage_diag.timing_ms}", file=sys.stderr)
+                label = key.replace("_", " ")
+                print(f"  {label}: {value}", file=sys.stderr)
+        print(f"  warnings: {len(stage_diag.warnings)}", file=sys.stderr)
+        if stage_diag.input_hash:
+            print(f"  input_hash: {stage_diag.input_hash}", file=sys.stderr)
+        if stage_diag.output_hash:
+            print(f"  output_hash: {stage_diag.output_hash}", file=sys.stderr)
+        print(f"  elapsed_ms: {round(stage_diag.timing_ms, 3)}", file=sys.stderr)
 
 
 if __name__ == "__main__":

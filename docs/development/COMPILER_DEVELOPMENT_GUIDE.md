@@ -23,6 +23,16 @@ This document is the **implementation discipline** for the compiler pipeline —
 
 10. **An implementation may be more restrictive than the specification, but never more permissive without an ADR.** The reference interpreter must not accidentally become the specification.
 
+11. **Every stage must be releasable independently.** If Stage 3 takes months, Stage 2 remains stable, usable, and testable the entire time. Ship compiler stages — not "the engine."
+
+12. **Think in micro-milestones within a stage.** See [STAGE3_MICRO_MILESTONES.md](./STAGE3_MICRO_MILESTONES.md) — implement, test, and review one capability at a time.
+
+13. **No micro-milestone may implement functionality assigned to a later micro-milestone, even if the code would be simpler.** Forward implementation breaks staged review boundaries and conformance isolation.
+
+14. **Every new STYLE-* validation rule ships with a valid conformance case, an invalid conformance case, and a regression test if it originated from a bug.** See [STAGE3_6_VALIDATION.md](./STAGE3_6_VALIDATION.md).
+
+15. **Intentional golden IR changes require a [COMPATIBILITY_NOTES.md](./COMPATIBILITY_NOTES.md) entry** — why, which spec/ADR, which files, backward compatibility.
+
 ---
 
 ## Three independent gates
@@ -31,9 +41,11 @@ This document is the **implementation discipline** for the compiler pipeline —
 |------|----------|
 | Specification correctness | RFCs |
 | Implementation correctness | Stage acceptance review |
-| Conformance correctness | Golden tests in `conformance/spec-tests/` |
+| Conformance correctness | Golden tests in `conformance/spec-tests/` and frozen `conformance/golden-v1/` |
+| **Compliance** | [SPECIFICATION_COMPLIANCE.md](./SPECIFICATION_COMPLIANCE.md) — capability table |
+| **Compatibility** | [COMPATIBILITY_NOTES.md](./COMPATIBILITY_NOTES.md) — intentional golden IR changes |
 
-These gates must remain **independent**. Do not skip acceptance review because tests pass, or skip tests because the RFC "looks implemented."
+These gates must remain **independent**.
 
 ---
 
@@ -46,8 +58,9 @@ These gates must remain **independent**. Do not skip acceptance review because t
 | 1 Document | RFC-001 | **Frozen** |
 | 2 LLT | RFC-002 | **Frozen** — [acceptance review](./STAGE2_ACCEPTANCE_REVIEW.md), [ADR-017](../../specification/phase-0/adr/ADR-017-overlay-metadata-resolution-policy.md) |
 | 2.5 LLT conformance | — | Complete — [exit criteria](./STAGE2_5_EXIT_CRITERIA.md) |
-| 3 RSM | RFC-003 | **In progress** on `stage3-rsm` — bootstrap only |
-| 4+ | RFC-004–006 | Not authorized |
+| 3 RSM | RFC-003 | **Closure in progress** — 3.1–3.4 🔒 frozen; [3.5 composition](./STAGE3_5_COMPOSITION.md) next |
+| 4 RSMo | RFC-004 | **Not authorized** — blocked until [RFC-003 closure](./RFC003_CLOSURE_REVIEW.md) |
+| 5+ | RFC-005–006 | Not authorized |
 
 **Feature complete** means: no new functionality; only bug fixes, conformance improvements, and performance improvements.
 
@@ -120,6 +133,49 @@ Each case under `conformance/spec-tests/` includes:
 
 Organize cases by **behavior**, not chronology. See [STAGE2_ACCEPTANCE_REVIEW.md](./STAGE2_ACCEPTANCE_REVIEW.md) for the target taxonomy.
 
+### Frozen golden corpora
+
+```
+conformance/golden-v1/     ← immutable Stage 2 freeze (never overwrite)
+conformance/spec-tests/    ← living suite — normative behavior
+conformance/regressions/   ← real bugs only (see README)
+```
+
+Future freezes: `golden-v1.1/`, `golden-v2/`, etc. Never modify a released golden directory.
+
+---
+
+## Stage metrics
+
+Every stage records `stats` on `StageDiagnostics`. Use `--verbose` with `vde compile` or read `report.json` from `vde snapshot`.
+
+Example Stage 3 output:
+
+```text
+input llt nodes: 41
+output rsm nodes: 41
+resolved styles: 0
+inherited styles: 0
+token references: 0
+inline styles: 0
+warnings: 0
+```
+
+These metrics are intended for CI dashboards and regression triage.
+
+---
+
+## Snapshot debugging
+
+```bash
+vde snapshot document.json              # writes snapshot/ beside document
+vde snapshot document.json -o out/snap  # custom directory
+```
+
+Produces: `manifest.json`, `document.json`, `normalized.json`, `llt.json`, `rsm.json`, placeholders for later stages, and `report.json`.
+
+The snapshot `manifest.json` includes specification version, compiler version, stage versions, checksums, and diagnostics summary.
+
 ---
 
 ## When to stop and propose an ADR
@@ -139,4 +195,7 @@ Do not silently encode assumptions in code. Document them in an ADR or conforman
 - [CONFORMANCE.md](../../specification/CONFORMANCE.md)
 - [STAGE2_ACCEPTANCE_REVIEW.md](./STAGE2_ACCEPTANCE_REVIEW.md)
 - [STAGE2_5_EXIT_CRITERIA.md](./STAGE2_5_EXIT_CRITERIA.md)
+- [RFC003_CLOSURE_REVIEW.md](./RFC003_CLOSURE_REVIEW.md)
+- [STAGE3_SUBSTAGE_FREEZES.md](./STAGE3_SUBSTAGE_FREEZES.md)
+- [COMPATIBILITY_NOTES.md](./COMPATIBILITY_NOTES.md)
 - [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md)

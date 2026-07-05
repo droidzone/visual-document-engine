@@ -32,6 +32,15 @@ conformance/
 
 Each case includes `source.json`, `manifest.json`, and golden IR files referenced by the manifest.
 
+### Frozen corpora
+
+| Directory | Purpose |
+|-----------|---------|
+| `golden-v1/` | **Immutable** Stage 2 LLT freeze — never overwrite |
+| `spec-tests/` | Living suite — add new cases here |
+
+Future specification versions: `golden-v1.1/`, `golden-v2/`, etc.
+
 ---
 
 ## Running

@@ -1,0 +1,17 @@
+{
+  "id": "rsm.tokens.broken-token-alias",
+  "category": "rsm/tokens",
+  "rfc": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "purpose": "Token alias to unknown name fails catalog validation.",
+  "expected_ir": "RSM",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "STYLE_UNKNOWN_TOKEN"
+  ],
+  "token_catalog": "token_catalog.json"
+}

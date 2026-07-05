@@ -10,7 +10,7 @@ Normative language: [Engineering Principles](./00-engineering-principles.md#norm
 ## Before you start
 
 1. Read the entire [Phase 0 Foundation Specification](./README.md) in order (documents 00–16).
-2. Check [IMPLEMENTATION_ROADMAP.md](../docs/IMPLEMENTATION_ROADMAP.md) and [RFC Index](../rfcs/README.md).
+2. Check [IMPLEMENTATION_ROADMAP.md](../../docs/IMPLEMENTATION_ROADMAP.md) and [RFC Index](../rfcs/README.md).
 3. Follow [Specification Lifecycle](./13-specification-lifecycle.md) for document maturity.
 4. Search [ADRs](./09-adr-index.md) for related decisions.
 5. Use [Glossary](./03-glossary.md) terms exactly — [vocabulary is frozen](./03-glossary.md#vocabulary-freeze).
@@ -145,7 +145,7 @@ AI agents (Cursor, Copilot, etc.) MUST follow this operating model:
 ### Phase discipline
 
 - **Specification v1.0 is complete** ([SPECIFICATION.md](../SPECIFICATION.md), [ADR-016](./adr/ADR-016-specification-v1-complete-implementation-phase.md)). You are a **compiler engineer**, not an architect.
-- **The specification is normative.** Faithfully implement it. If incomplete or contradictory, **stop and propose an ADR** — do not invent architecture. See [COMPILER_ENGINEER.md](../docs/COMPILER_ENGINEER.md).
+- **The specification is normative.** Faithfully implement it. If incomplete or contradictory, **stop and propose an ADR** — do not invent architecture. See [COMPILER_ENGINEER.md](../../docs/COMPILER_ENGINEER.md).
 - **Never skip validation.** All compiler input MUST pass [implementations/spec-validator](../../../implementations/spec-validator/) before IR stages.
 - **Never implement from assumptions.** If an RFC is silent, draft an ADR — do not guess in code.
 - **Always reference** the relevant RFC/ADR for the stage you are implementing.
@@ -176,8 +176,8 @@ AI agents (Cursor, Copilot, etc.) MUST follow this operating model:
 
 ### Session start checklist
 
-1. Read [COMPILER_ENGINEER.md](../docs/COMPILER_ENGINEER.md)
-2. Confirm step in [IMPLEMENTATION_ROADMAP.md](../docs/IMPLEMENTATION_ROADMAP.md)
+1. Read [COMPILER_ENGINEER.md](../../docs/COMPILER_ENGINEER.md)
+2. Confirm step in [IMPLEMENTATION_ROADMAP.md](../../docs/IMPLEMENTATION_ROADMAP.md)
 3. Load RFC for assigned stage only
 4. Verify task does not violate [Non-Goals](./08-non-goals.md) or [Engine Invariants](./10-engine-invariants.md)
 

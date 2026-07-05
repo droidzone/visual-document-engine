@@ -1,0 +1,16 @@
+{
+  "id": "rsm.inheritance.child-override",
+  "category": "rsm/inheritance",
+  "rfc": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "purpose": "Explicit element property overrides inherited container property.",
+  "expected_ir": "RSM",
+  "stages": {
+    "llt": "expected_llt.json",
+    "rsm": "expected_rsm.json"
+  },
+  "status": "required"
+}

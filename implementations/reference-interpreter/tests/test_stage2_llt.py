@@ -29,6 +29,10 @@ def _load_manifest(manifest_path: Path) -> dict:
 def test_llt_conformance_case(manifest_path: Path) -> None:
     case_dir = manifest_path.parent
     manifest = _load_manifest(manifest_path)
+    if manifest.get("status") == "deferred":
+        pytest.skip(manifest.get("purpose", "deferred conformance case"))
+    if manifest.get("expect_failure") and "llt" not in manifest.get("stages", {}):
+        pytest.skip("Failure case targets a later pipeline stage")
     source = load_json(case_dir / "source.json")
     result = Compiler().compile(source, target="llt")
     all_codes = {
@@ -107,7 +111,7 @@ def test_cli_compile_llt_verbose(capsys) -> None:
     assert main(["compile", "--stage", "llt", str(source), "--verbose"]) == 0
     captured = capsys.readouterr()
     assert "input_hash" in captured.err
-    assert "nodes_created" in captured.err
+    assert "nodes created" in captured.err
 
 
 def test_build_llt_does_not_mutate_source() -> None:

@@ -71,5 +71,5 @@ Every AI session, RFC author, and human contributor MUST complete Phase 0 before
 
 | Document | Location |
 |----------|----------|
-| Implementation roadmap | [`(../docs/IMPLEMENTATION_ROADMAP.md)`](../docs/IMPLEMENTATION_ROADMAP.md) |
+| Implementation roadmap | [`(../../docs/IMPLEMENTATION_ROADMAP.md)`](../../docs/IMPLEMENTATION_ROADMAP.md) |
 | MyOPIP visual builder (legacy) | [`../../visual-builder-theme/`](../../visual-builder-theme/) |

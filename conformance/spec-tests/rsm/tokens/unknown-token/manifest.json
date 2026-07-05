@@ -1,0 +1,17 @@
+{
+  "id": "rsm.tokens.unknown-token",
+  "category": "rsm/tokens",
+  "rfc": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "purpose": "Missing token produces STYLE_UNKNOWN_TOKEN error \u2014 no fallback.",
+  "expected_ir": "RSM",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "STYLE_UNKNOWN_TOKEN"
+  ],
+  "token_catalog": null
+}

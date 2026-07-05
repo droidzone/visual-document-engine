@@ -1,0 +1,16 @@
+{
+  "id": "rsm.composition.empty-catalog",
+  "category": "rsm/composition",
+  "rfc": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "purpose": "Edge: empty style_catalog array \u2014 inline only.",
+  "expected_ir": "RSM",
+  "stages": {
+    "llt": "expected_llt.json",
+    "rsm": "expected_rsm.json"
+  },
+  "status": "required"
+}

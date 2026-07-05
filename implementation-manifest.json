@@ -1,0 +1,55 @@
+{
+  "manifest_version": "1.0.0",
+  "specification_version": "1.0",
+  "reference_interpreter_version": "0.3.0",
+  "release_label": "RFC-001 through RFC-003 — three frozen semantic layers",
+  "implemented_rfcs": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "frozen_stages": [
+    "Document",
+    "LLT",
+    "RSM"
+  ],
+  "frozen_ir_schemas": {
+    "IR-1": {
+      "name": "LLT",
+      "schema_field": "llt_version",
+      "version": "1.0.0"
+    },
+    "IR-2": {
+      "name": "RSM",
+      "schema_field": "rsm_version",
+      "version": "1.0.0"
+    }
+  },
+  "stage_versions": {
+    "document": "1.0.0",
+    "llt": "2.0.0",
+    "rsm": "3.6.0"
+  },
+  "freeze_tags": {
+    "stage2_llt": "reference-interpreter-stage2",
+    "stage3_rsm": "reference-interpreter-stage3-rsm-frozen"
+  },
+  "golden_corpora": {
+    "llt": "conformance/golden-v1/",
+    "rsm": "conformance/golden-rsm-v3/"
+  },
+  "archives": {
+    "v0.2": "conformance/archives/v0.2/golden-v1/",
+    "v0.3": "conformance/archives/v0.3/golden-rsm-v3/"
+  },
+  "ir_contracts": "docs/development/IR_CONTRACTS.md",
+  "contract_tests": "implementations/reference-interpreter/tests/contracts/",
+  "authorized_next": {
+    "stage": "4.0",
+    "rfc": "RFC-004",
+    "capability": "Empty RSMo shell (LLT + RSM → structural IR-3 entry per node)",
+    "plan": "docs/development/STAGE4_MICRO_MILESTONES.md",
+    "prerequisite": "IR contracts frozen — complete"
+  },
+  "last_updated": "2026-07-05"
+}

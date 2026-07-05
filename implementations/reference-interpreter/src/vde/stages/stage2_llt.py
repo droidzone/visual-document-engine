@@ -6,6 +6,7 @@ from typing import Any
 
 from vde.diagnostics import Diagnostic, StageDiagnostics, StageTimer, hash_canonical
 from vde.stages.base import CompilerStage, StageResult
+from vde.stages.document_stats import count_document_objects
 from vde.stages.llt.builder import build_llt
 from vde.validators.llt_validator import validate_llt
 
@@ -35,7 +36,14 @@ class LltStage(CompilerStage[dict[str, Any], dict[str, Any]]):
                 return StageResult(output=None, diagnostics=diagnostics)
 
             diagnostics.output_hash = hash_canonical(build_result.llt)
-            diagnostics.stats = build_result.stats
+            input_counts = count_document_objects(model)
+            diagnostics.stats = {
+                **build_result.stats,
+                "input_pages": input_counts["pages"],
+                "input_containers": input_counts["containers"],
+                "input_elements": input_counts["elements"],
+                "output_llt_nodes": build_result.stats.get("nodes_created", 0),
+            }
             diagnostics.add(
                 Diagnostic(
                     category="layout",

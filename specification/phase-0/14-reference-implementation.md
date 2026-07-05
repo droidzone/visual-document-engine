@@ -75,4 +75,4 @@ When reference and production diverge in **observable output**, production is wr
 
 - [Specification Lifecycle](./13-specification-lifecycle.md)
 - [Performance Philosophy](./11-performance-philosophy.md)
-- [IMPLEMENTATION_ROADMAP](../docs/IMPLEMENTATION_ROADMAP.md) — Phase 3 vs Phase 4 vs Phase 5
+- [IMPLEMENTATION_ROADMAP](../../docs/IMPLEMENTATION_ROADMAP.md) — Phase 3 vs Phase 4 vs Phase 5

@@ -99,4 +99,4 @@ Observability MUST support explaining tree hash mismatches.
 
 - [Error Model](./15-error-model.md)
 - [Contributing Guide — AI session checklist](./07-contributing-guide.md#guidelines-for-ai-contributors)
-- Phase 3 Layout Debugger ([IMPLEMENTATION_ROADMAP](../docs/IMPLEMENTATION_ROADMAP.md))
+- Phase 3 Layout Debugger ([IMPLEMENTATION_ROADMAP](../../docs/IMPLEMENTATION_ROADMAP.md))

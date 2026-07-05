@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "550e8400-e29b-41d4-a716-446655440000",
+  "document_version": 1,
+  "metadata": {
+    "title": "Test",
+    "description": null,
+    "author": null,
+    "created_at": "2026-07-05T10:00:00Z",
+    "modified_at": "2026-07-05T10:00:00Z",
+    "tags": [],
+    "custom": {}
+  },
+  "theme_ref": {
+    "id": "00000000-0000-0000-0000-000000000001",
+    "uri": null
+  },
+  "variables": {},
+  "assets": {},
+  "pages": [],
+  "containers": [],
+  "elements": [],
+  "groups": []
+}

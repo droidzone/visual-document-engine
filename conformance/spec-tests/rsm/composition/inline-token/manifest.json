@@ -1,0 +1,17 @@
+{
+  "id": "rsm.composition.inline-token",
+  "category": "rsm/composition",
+  "rfc": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "purpose": "Two layers: inline style with token resolution pass.",
+  "expected_ir": "RSM",
+  "stages": {
+    "llt": "expected_llt.json",
+    "rsm": "expected_rsm.json"
+  },
+  "status": "required",
+  "token_catalog": "token_catalog.json"
+}

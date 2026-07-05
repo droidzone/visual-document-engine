@@ -1,41 +1,76 @@
 # VDE Implementation Status
 
-> **Last updated:** 2026-07-05  
-> One-page view of reference interpreter maturity. Detail lives in linked acceptance reviews and conformance suites.
+> **Live dashboard** — not a roadmap. Updated when a stage ships or freezes.  
+> **Last updated:** 2026-07-05 (RFC-003 closure)
 
-| Stage | RFC | Implementation | Conformance | Status |
-|-------|-----|:--------------:|:-----------:|--------|
-| Document | [RFC-001](../../specification/rfcs/RFC-001-document-schema/) | ✅ | ✅ | **Frozen** |
-| LLT | [RFC-002](../../specification/rfcs/RFC-002-layout-model/) | ✅ | ✅ (29 cases) | **Frozen** |
-| RSM | [RFC-003](../../specification/rfcs/RFC-003-style-model/) | ⏳ Bootstrap | ⏳ | In progress (`stage3-rsm`) |
-| RSMo | [RFC-004](../../specification/rfcs/RFC-004-spatial-model/) | ⏳ | ⏳ | Not started |
-| RCM | [RFC-005](../../specification/rfcs/RFC-005-constraint-model/) | ⏳ | ⏳ | Not started |
-| RGM | RFC-006 (partial) | ⏳ | ⏳ | Not started |
-| RM | [RFC-006](../../specification/rfcs/RFC-006-render-model/) | ⏳ | ⏳ | Not started |
+| Stage | Spec | Code | Conformance | Frozen |
+|-------|:----:|:----:|:-----------:|:------:|
+| Document | ✅ | ✅ | ✅ | ✅ |
+| LLT | ✅ | ✅ | ✅ (29 + [golden-v1](../../conformance/golden-v1/)) | ✅ |
+| RSM | ✅ | ✅ | ✅ (45 + [golden-rsm-v3](../../conformance/golden-rsm-v3/)) | ✅ |
+| RSMo | ✅ | ❌ | ❌ | ❌ **Stage 4.0 authorized only** |
+| RCM | ✅ | ❌ | ❌ | ❌ |
+| RGM | ✅ | ❌ | ❌ | ❌ |
+| RM | ✅ | ❌ | ❌ | ❌ |
 
----
-
-## Gates
-
-| Gate | Artifact |
-|------|----------|
-| Specification | RFCs in `specification/rfcs/` |
-| Implementation | `docs/development/STAGE*_ACCEPTANCE_REVIEW.md` |
-| Conformance | `conformance/spec-tests/` + `pytest` |
+**Legend:** ✅ complete / frozen · 🟡 in progress · ❌ not started · 🔒 sub-stage frozen
 
 ---
 
-## Tags
+## Current focus
 
-| Tag | Meaning |
-|-----|---------|
-| `reference-interpreter-stage2` | Stage 2 LLT frozen ([ADR-017](../../specification/phase-0/adr/ADR-017-overlay-metadata-resolution-policy.md)) |
+> **Release v0.3.0** — three frozen semantic layers. Stage 4.0 authorized, not started.
+
+| Work | Status |
+|------|:------:|
+| RFC-003 closure | ✅ PASS |
+| Stage 3 (RSM) freeze | ✅ |
+| IR cross-layer audit | ✅ [IR_CONTRACTS.md](./IR_CONTRACTS.md) |
+| IR-1 / IR-2 schema freeze | ✅ |
+| Reference Interpreter **v0.3.0** | ✅ |
+| Contract tests (`tests/contracts/`) | ✅ 307 cases |
+| Stage 4.0 empty RSMo | ⏳ **Authorized** — [plan](./STAGE4_MICRO_MILESTONES.md) |
+| Stage 4+ spatial resolution | ❌ **Not authorized** |
+
+---
+
+## Specification compliance
+
+See [SPECIFICATION_COMPLIANCE.md](./SPECIFICATION_COMPLIANCE.md).
+
+| RFC | Rollup |
+|-----|:------:|
+| RFC-001 | 100% |
+| RFC-002 | 100% |
+| RFC-003 | 100% |
+| RFC-004–006 | 0% |
+
+Machine-readable: [implementation-manifest.json](../../implementation-manifest.json)
+
+---
+
+## Four assets
+
+| Asset | Location |
+|-------|----------|
+| Specification | `specification/rfcs/` |
+| Reference interpreter | `implementations/reference-interpreter/` |
+| Conformance suite | `conformance/spec-tests/`, [golden-v1](../../conformance/golden-v1/), [golden-rsm-v3](../../conformance/golden-rsm-v3/) |
+| **Compatibility notes** | [COMPATIBILITY_NOTES.md](./COMPATIBILITY_NOTES.md) |
+
+---
+
+## Release tags
+
+| Tag | Milestone |
+|-----|-----------|
+| `reference-interpreter-stage2` | Stage 2 LLT frozen |
+| `reference-interpreter-stage3-rsm-frozen` | Stage 3 RSM + **v0.3.0** release |
 
 ---
 
 ## Related
 
-- [COMPILER_DEVELOPMENT_GUIDE.md](./COMPILER_DEVELOPMENT_GUIDE.md)
-- [STAGE2_ACCEPTANCE_REVIEW.md](./STAGE2_ACCEPTANCE_REVIEW.md)
-- [STAGE2_5_EXIT_CRITERIA.md](./STAGE2_5_EXIT_CRITERIA.md)
-- [conformance/README.md](../../conformance/README.md)
+- [RFC003_CLOSURE_REVIEW.md](./RFC003_CLOSURE_REVIEW.md)
+- [STAGE3_SUBSTAGE_FREEZES.md](./STAGE3_SUBSTAGE_FREEZES.md)
+- [STAGE3_6_ACCEPTANCE_REVIEW.md](./STAGE3_6_ACCEPTANCE_REVIEW.md)

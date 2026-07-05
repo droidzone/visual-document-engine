@@ -1,0 +1,16 @@
+{
+  "id": "rsm.validation.invalid-font-size",
+  "category": "rsm/validation",
+  "rfc": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "purpose": "Negative font size produces STYLE_INVALID_VALUE without clamping.",
+  "expected_ir": "RSM",
+  "status": "required",
+  "expect_failure": true,
+  "expected_errors": [
+    "STYLE_INVALID_VALUE"
+  ]
+}

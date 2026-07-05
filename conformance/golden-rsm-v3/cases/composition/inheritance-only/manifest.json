@@ -1,0 +1,16 @@
+{
+  "id": "rsm.composition.inheritance-only",
+  "category": "rsm/composition",
+  "rfc": [
+    "RFC-001",
+    "RFC-002",
+    "RFC-003"
+  ],
+  "purpose": "Single layer: inherited container style only.",
+  "expected_ir": "RSM",
+  "stages": {
+    "llt": "expected_llt.json",
+    "rsm": "expected_rsm.json"
+  },
+  "status": "required"
+}
