@@ -19,18 +19,17 @@
 
 ## Current focus
 
-> **Release v0.3.0** — three frozen semantic layers. Stage 4.0 authorized, not started.
+> **Milestone 0.3.1 complete** — Implementation Standardization. Stage 4.0 is next (authorized, not started).
 
 | Work | Status |
 |------|:------:|
-| RFC-003 closure | ✅ PASS |
-| Stage 3 (RSM) freeze | ✅ |
-| IR cross-layer audit | ✅ [IR_CONTRACTS.md](./IR_CONTRACTS.md) |
-| IR-1 / IR-2 schema freeze | ✅ |
-| Reference Interpreter **v0.3.0** | ✅ |
-| Contract tests (`tests/contracts/`) | ✅ 307 cases |
+| RFC-003 closure + Stage 3 freeze | ✅ |
+| IR cross-layer audit + contracts | ✅ |
+| Reference Interpreter **v0.3.0** | ✅ tagged |
+| **Milestone 0.3.1** — Implementation Standards | ✅ |
+| Reference Compliance Kit v1.0.0 | ✅ scaffold |
 | Stage 4.0 empty RSMo | ⏳ **Authorized** — [plan](./STAGE4_MICRO_MILESTONES.md) |
-| Stage 4+ spatial resolution | ❌ **Not authorized** |
+| Stage 4.1+ spatial semantics | ❌ **Not authorized** |
 
 ---
 

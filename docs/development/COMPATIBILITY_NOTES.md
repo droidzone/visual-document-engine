@@ -98,7 +98,23 @@ Do **not** add entries for bug fixes that restored spec-correct behavior (use `c
 
 **Why:** Reference Interpreter v0.3.0 bumps `manifest.compiler_version`. Frozen `golden-v1` (v0.2) retains `0.1.0`. Golden verification excludes `compiler_version` from byte comparison — IR content unchanged.
 
-**Impact:** `test_golden_v1.py` uses `golden_ir_equal()`. Archive `conformance/archives/v0.2/golden-v1/` preserves byte-exact v0.2 snapshot.
+**Impact:** `test_golden_v1.py`, `test_golden_rsm_v3.py`, `test_stage2_llt.py`, and `test_rsm_conformance.py` use `golden_ir_equal()`. Archive `conformance/archives/v0.2/golden-v1/` preserves byte-exact v0.2 snapshot.
+
+---
+
+### COMPAT-004 — v0.3.1 patch release (standards only)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-07-05 |
+| **Sub-stage / Stage** | v0.3.1 — Implementation Standardization |
+| **Specification** | [IMPLEMENTATION_STANDARDS.md](../specification/IMPLEMENTATION_STANDARDS.md) |
+| **Backward compatible** | Yes |
+| **Golden files changed** | None |
+
+**Why:** Milestone 0.3.1 adds language-neutral implementation standards and Reference Compliance Kit. `compiler_version` bumps to `0.3.1`; IR bytes unchanged per COMPAT-003 policy.
+
+**Impact:** No golden regeneration required. Conformance comparison excludes `manifest.compiler_version`.
 
 ---
 

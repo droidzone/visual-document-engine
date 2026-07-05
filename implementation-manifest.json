@@ -1,13 +1,15 @@
 {
   "manifest_version": "1.0.0",
   "specification_version": "1.0",
-  "reference_interpreter_version": "0.3.0",
-  "release_label": "RFC-001 through RFC-003 — three frozen semantic layers",
+  "implementation_standards_version": "1.0.0",
+  "reference_interpreter_version": "0.3.1",
+  "release_label": "Implementation Standardization — language-neutral conformance",
   "implemented_rfcs": [
     "RFC-001",
     "RFC-002",
     "RFC-003"
   ],
+  "conformance_level": 2,
   "frozen_stages": [
     "Document",
     "LLT",
@@ -30,6 +32,15 @@
     "llt": "2.0.0",
     "rsm": "3.6.0"
   },
+  "implementation_standards": {
+    "index": "specification/IMPLEMENTATION_STANDARDS.md",
+    "ir_serialization": "specification/IR_SERIALIZATION.md",
+    "diagnostics": "specification/DIAGNOSTIC_STANDARD.md",
+    "conformance": "specification/CONFORMANCE_STANDARD.md",
+    "versioning": "specification/VERSIONING_STANDARD.md",
+    "compatibility": "specification/COMPATIBILITY_STANDARD.md"
+  },
+  "reference_compliance_kit": "reference-compliance-kit/manifest.json",
   "freeze_tags": {
     "stage2_llt": "reference-interpreter-stage2",
     "stage3_rsm": "reference-interpreter-stage3-rsm-frozen"
@@ -49,7 +60,7 @@
     "rfc": "RFC-004",
     "capability": "Empty RSMo shell (LLT + RSM → structural IR-3 entry per node)",
     "plan": "docs/development/STAGE4_MICRO_MILESTONES.md",
-    "prerequisite": "IR contracts frozen — complete"
+    "prerequisite": "Milestone 0.3.1 Implementation Standardization — complete"
   },
   "last_updated": "2026-07-05"
 }

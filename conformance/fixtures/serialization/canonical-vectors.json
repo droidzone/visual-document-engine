@@ -1,0 +1,42 @@
+[
+  {
+    "id": "empty-object",
+    "input": {},
+    "expected": "{}"
+  },
+  {
+    "id": "key-sort",
+    "input": { "z": 1, "a": 2, "m": 3 },
+    "expected": "{\"a\":2,\"m\":3,\"z\":1}"
+  },
+  {
+    "id": "nested-sort",
+    "input": { "b": { "z": 1, "a": 2 }, "a": 1 },
+    "expected": "{\"a\":1,\"b\":{\"a\":2,\"z\":1}}"
+  },
+  {
+    "id": "nfc-string",
+    "input": { "text": "e\u0301" },
+    "expected": "{\"text\":\"é\"}"
+  },
+  {
+    "id": "integer-float",
+    "input": { "count": 12, "whole": 12.0, "pi": 3.14159 },
+    "expected": "{\"count\":12,\"pi\":3.14159,\"whole\":12}"
+  },
+  {
+    "id": "null-bool",
+    "input": { "flag": true, "empty": null, "off": false },
+    "expected": "{\"empty\":null,\"flag\":true,\"off\":false}"
+  },
+  {
+    "id": "array-order-preserved",
+    "input": { "items": [3, 1, 2] },
+    "expected": "{\"items\":[3,1,2]}"
+  },
+  {
+    "id": "unicode-key",
+    "input": { "α": 1, "b": 2 },
+    "expected": "{\"b\":2,\"α\":1}"
+  }
+]

@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from vde.compiler import Compiler
-from vde.io.json_io import canonical_bytes, load_json
+from vde.io.json_io import canonical_bytes, golden_ir_equal, load_json
 from vde.stages.llt.builder import build_llt
 from vde.stages.stage1_document import normalize_document
 from vde.validators.llt_validator import validate_llt
@@ -53,7 +53,7 @@ def test_llt_conformance_case(manifest_path: Path) -> None:
     expected_path = case_dir / manifest.get("stages", {}).get("llt", "expected_llt.json")
     assert expected_path.exists(), f"Missing golden: {expected_path}"
     expected = load_json(expected_path)
-    assert canonical_bytes(result.output) == canonical_bytes(expected)
+    assert golden_ir_equal(result.output, expected)
 
 
 def test_llt_deterministic() -> None:

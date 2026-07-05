@@ -17,6 +17,7 @@ Stage 4.0 may begin only after:
 3. ✅ IR Consistency Audit + [IR_CONTRACTS.md](./IR_CONTRACTS.md)
 4. ✅ IR-1 and IR-2 schema freezes documented
 5. ✅ Reference Interpreter v0.3.0 release snapshot
+6. ✅ **Milestone 0.3.1** — [Implementation Standards](../../specification/IMPLEMENTATION_STANDARDS.md) + [Reference Compliance Kit](../../reference-compliance-kit/)
 
 ---
 

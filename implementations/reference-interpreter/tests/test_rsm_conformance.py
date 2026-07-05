@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from vde.compiler import Compiler
-from vde.io.json_io import canonical_bytes, load_json
+from vde.io.json_io import golden_ir_equal, load_json
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 RSM_ROOT = REPO_ROOT / "conformance" / "spec-tests" / "rsm"
@@ -52,7 +52,7 @@ def test_rsm_conformance_case(manifest_path: Path) -> None:
 
     expected_path = case_dir / manifest.get("stages", {}).get("rsm", "expected_rsm.json")
     expected = load_json(expected_path)
-    assert canonical_bytes(result.output) == canonical_bytes(expected)
+    assert golden_ir_equal(result.output, expected)
 
     from vde.stages.llt.walk import count_llt_nodes
 

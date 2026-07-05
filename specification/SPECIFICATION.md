@@ -18,6 +18,7 @@ The Visual Document Engine (VDE) specification is **complete enough to build**. 
 | Architecture Validation | **Complete** | [architecture-validation/](./architecture-validation/README.md) |
 | Pipeline Specification | **Frozen** | [PIPELINE_SPECIFICATION.md](./PIPELINE_SPECIFICATION.md) |
 | Conformance model | **Defined** | [CONFORMANCE.md](./CONFORMANCE.md) |
+| Implementation standards | **Defined** | [IMPLEMENTATION_STANDARDS.md](./IMPLEMENTATION_STANDARDS.md) |
 | ADRs 001–016 | **Accepted** | [phase-0/09-adr-index.md](./phase-0/09-adr-index.md) |
 
 ---

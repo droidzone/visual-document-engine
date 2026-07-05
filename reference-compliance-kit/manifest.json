@@ -1,0 +1,50 @@
+{
+  "kit_version": "1.0.0",
+  "specification_version": "1.0",
+  "implementation_standards_version": "1.0.0",
+  "reference_interpreter_version": "0.3.1",
+  "paths": {
+    "specification": "specification/",
+    "implementation_standards": "specification/IMPLEMENTATION_STANDARDS.md",
+    "conformance_root": "conformance/",
+    "spec_tests": "conformance/spec-tests/",
+    "fixtures": "conformance/fixtures/",
+    "golden_ir1": "conformance/golden-v1/",
+    "golden_ir2": "conformance/golden-rsm-v3/",
+    "archives": "conformance/archives/",
+    "serialization_vectors": "conformance/fixtures/serialization/canonical-vectors.json",
+    "ir_contracts": "docs/development/IR_CONTRACTS.md",
+    "reference_runner": "reference-compliance-kit/run-reference.sh"
+  },
+  "conformance_levels": {
+    "0": {
+      "rfcs": ["RFC-001"],
+      "corpora": ["conformance/spec-tests/document/", "conformance/spec-tests/validation/"]
+    },
+    "1": {
+      "rfcs": ["RFC-001", "RFC-002"],
+      "corpora": [
+        "conformance/spec-tests/containers/",
+        "conformance/spec-tests/ordering/",
+        "conformance/spec-tests/migration/"
+      ],
+      "recommended": ["conformance/golden-v1/"]
+    },
+    "2": {
+      "rfcs": ["RFC-001", "RFC-002", "RFC-003"],
+      "corpora": ["conformance/spec-tests/rsm/"],
+      "recommended": ["conformance/golden-rsm-v3/"]
+    }
+  },
+  "contract_tests": {
+    "document_to_llt": "implementations/reference-interpreter/tests/contracts/test_document_to_llt.py",
+    "llt_to_rsm": "implementations/reference-interpreter/tests/contracts/test_llt_to_rsm.py"
+  },
+  "standards": [
+    "specification/IR_SERIALIZATION.md",
+    "specification/DIAGNOSTIC_STANDARD.md",
+    "specification/CONFORMANCE_STANDARD.md",
+    "specification/VERSIONING_STANDARD.md",
+    "specification/COMPATIBILITY_STANDARD.md"
+  ]
+}

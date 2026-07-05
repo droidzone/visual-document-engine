@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vde-reference-interpreter"
-version = "0.3.0"
+version = "0.3.1"
 description = "Canonical VDE document compiler — reference interpreter"
 readme = "README.md"
 requires-python = ">=3.11"
