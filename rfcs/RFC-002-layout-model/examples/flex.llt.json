@@ -1,0 +1,50 @@
+{
+  "llt_version": "1.0.0",
+  "document_id": "example-flex-logical",
+  "pages": [
+    {
+      "page_id": "page_1",
+      "root": {
+        "node_type": "container",
+        "source_id": "container_root",
+        "container_kind": "absolute",
+        "children": [
+          {
+            "node_type": "container",
+            "source_id": "container_flex_row",
+            "container_kind": "flex",
+            "flex_definition": {
+              "main_axis": "horizontal",
+              "cross_axis": "vertical",
+              "main_alignment": "start",
+              "cross_alignment": "stretch",
+              "wrap": "nowrap"
+            },
+            "children": [
+              {
+                "node_type": "element",
+                "source_id": "el_a",
+                "layout_role": "flex_item",
+                "flex_item": {
+                  "grow": "default",
+                  "shrink": "default",
+                  "basis": "auto"
+                }
+              },
+              {
+                "node_type": "element",
+                "source_id": "el_b",
+                "layout_role": "flex_item",
+                "flex_item": {
+                  "grow": "default",
+                  "shrink": "default",
+                  "basis": "auto"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

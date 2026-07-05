@@ -1,0 +1,40 @@
+{
+  "rsm_version": "1.0.0",
+  "document_id": "example-shared-style",
+  "nodes": [
+    {
+      "source_id": "el_label_a",
+      "source_kind": "element",
+      "style_origin": {
+        "catalog_ref": "style_caption",
+        "layers_applied": ["engine_default", "theme", "catalog", "element"]
+      },
+      "resolved_style": {
+        "font": {
+          "family": { "token": "font.caption" },
+          "size": { "value": "9pt" }
+        },
+        "color": {
+          "foreground": { "token": "text.secondary" }
+        }
+      }
+    },
+    {
+      "source_id": "el_label_b",
+      "source_kind": "element",
+      "style_origin": {
+        "catalog_ref": "style_caption",
+        "layers_applied": ["engine_default", "theme", "catalog", "element"]
+      },
+      "resolved_style": {
+        "font": {
+          "family": { "token": "font.caption" },
+          "size": { "value": "9pt" }
+        },
+        "color": {
+          "foreground": { "token": "text.secondary" }
+        }
+      }
+    }
+  ]
+}

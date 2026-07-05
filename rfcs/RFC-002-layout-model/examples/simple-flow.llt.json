@@ -1,0 +1,37 @@
+{
+  "llt_version": "1.0.0",
+  "document_id": "550e8400-e29b-41d4-a716-446655440000",
+  "pages": [
+    {
+      "page_id": "page_1",
+      "root": {
+        "node_type": "container",
+        "source_id": "container_root",
+        "container_kind": "absolute",
+        "children": [
+          {
+            "node_type": "container",
+            "source_id": "container_body_flow",
+            "container_kind": "flow",
+            "flow_direction": "vertical",
+            "child_ordering": "flow_sequence",
+            "gap_policy": "container_declared",
+            "children": [
+              {
+                "node_type": "element",
+                "source_id": "el_text_1",
+                "layout_role": "flow_child",
+                "layout_participation": {
+                  "flow": "in_flow",
+                  "overlay": { "enabled": false, "repeat": "none" }
+                },
+                "sizing_mode": "auto",
+                "overflow": "visible"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

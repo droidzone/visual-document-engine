@@ -1,0 +1,32 @@
+{
+  "rcm_version": "1.0.0",
+  "document_id": "example-container-constraints",
+  "constraints": [
+    {
+      "constraint_id": "c_fill_body",
+      "type": "fill_width",
+      "domain": "spatial",
+      "category": "size",
+      "owner": { "kind": "container", "source_id": "container_body_flow" },
+      "targets": [
+        { "token": "BodyRegion" }
+      ],
+      "priority": "required",
+      "strength": "required",
+      "enabled": true
+    },
+    {
+      "constraint_id": "c_inside_safe",
+      "type": "inside",
+      "domain": "spatial",
+      "category": "relationship",
+      "owner": { "kind": "container", "source_id": "container_body_flow" },
+      "targets": [
+        { "token": "SafeArea" }
+      ],
+      "priority": "required",
+      "strength": "required",
+      "enabled": true
+    }
+  ]
+}

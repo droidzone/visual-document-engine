@@ -1,0 +1,91 @@
+{
+  "llt_version": "1.0.0",
+  "document_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "pages": [
+    {
+      "page_id": "page_1",
+      "root": {
+        "node_type": "container",
+        "source_id": "container_root",
+        "container_kind": "absolute",
+        "children": [
+          {
+            "node_type": "container",
+            "source_id": "container_overlay_header",
+            "container_kind": "overlay",
+            "overlay_layer": "header",
+            "overlay_scope": "page",
+            "repeat_policy": "per_page",
+            "children": [
+              {
+                "node_type": "element",
+                "source_id": "clinic_logo_1",
+                "layout_role": "overlay_child",
+                "layout_participation": {
+                  "flow": "none",
+                  "overlay": { "enabled": true, "repeat": "every_page" }
+                }
+              },
+              {
+                "node_type": "element",
+                "source_id": "doctor_details_1",
+                "layout_role": "overlay_child",
+                "layout_participation": {
+                  "flow": "none",
+                  "overlay": { "enabled": true, "repeat": "every_page" }
+                }
+              }
+            ]
+          },
+          {
+            "node_type": "container",
+            "source_id": "container_overlay_footer",
+            "container_kind": "overlay",
+            "overlay_layer": "footer",
+            "overlay_scope": "page",
+            "repeat_policy": "per_page",
+            "children": [
+              {
+                "node_type": "element",
+                "source_id": "page_footer_1",
+                "layout_role": "overlay_child",
+                "layout_participation": {
+                  "flow": "none",
+                  "overlay": { "enabled": true, "repeat": "every_page" }
+                }
+              }
+            ]
+          },
+          {
+            "node_type": "container",
+            "source_id": "container_body_flow",
+            "container_kind": "flow",
+            "flow_direction": "vertical",
+            "child_ordering": "flow_sequence",
+            "children": [
+              {
+                "node_type": "element",
+                "source_id": "patient_header_1",
+                "layout_role": "flow_child",
+                "layout_participation": {
+                  "flow": "in_flow",
+                  "overlay": { "enabled": false, "repeat": "none" }
+                }
+              },
+              {
+                "node_type": "element",
+                "source_id": "medicines_1",
+                "layout_role": "flow_child",
+                "layout_participation": {
+                  "flow": "in_flow",
+                  "overlay": { "enabled": false, "repeat": "none" }
+                },
+                "group_ref": "group_signature_row"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

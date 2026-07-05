@@ -1,0 +1,43 @@
+{
+  "rsmo_version": "1.0.0",
+  "document_id": "example-container-transform",
+  "spaces": [
+    {
+      "space_id": "page_1_space",
+      "space_kind": "page",
+      "parent_space_id": "document_space"
+    },
+    {
+      "space_id": "signature_band_space",
+      "space_kind": "container",
+      "parent_space_id": "page_1_space",
+      "source_id": "container_signature_band"
+    },
+    {
+      "space_id": "signature_band_transformed",
+      "space_kind": "transformed",
+      "parent_space_id": "signature_band_space",
+      "transform_ref": "signature_band_transform"
+    }
+  ],
+  "transforms": [
+    {
+      "transform_id": "signature_band_transform",
+      "applied_to_space_id": "signature_band_space",
+      "target_space_id": "signature_band_transformed",
+      "kind": "composite",
+      "components": [
+        { "kind": "translation", "semantic": "anchor_bottom_right_of_page" },
+        { "kind": "scale", "semantic": "identity" }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "source_id": "container_signature_band",
+      "source_kind": "container",
+      "space_id": "signature_band_transformed",
+      "spatial_identity": "signature_space"
+    }
+  ]
+}

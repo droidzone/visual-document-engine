@@ -1,0 +1,61 @@
+{
+  "rm_version": "1.0.0",
+  "document_id": "example-image-block",
+  "rgm_version": "1.0.0",
+  "geometry": {
+    "nodes": [
+      {
+        "geometry_id": "geom_page_1",
+        "source_id": "page_1",
+        "source_kind": "page",
+        "bounds": { "x": 0, "y": 0, "width": 595.28, "height": 841.89, "unit": "pt" }
+      },
+      {
+        "geometry_id": "geom_el_image_1",
+        "source_id": "el_image_1",
+        "source_kind": "element",
+        "bounds": { "x": 100, "y": 200, "width": 200, "height": 150, "unit": "pt" }
+      }
+    ],
+    "transforms": [],
+    "clips": []
+  },
+  "pages": [
+    {
+      "page_id": "page_1",
+      "geometry_id": "geom_page_1",
+      "paint_order": ["rm_el_image_1"],
+      "nodes": [
+        {
+          "node_id": "rm_el_image_1",
+          "source_id": "el_image_1",
+          "source_kind": "element",
+          "plugin_type": "image_block",
+          "kind": "image",
+          "geometry_ref": { "geometry_id": "geom_el_image_1" },
+          "style_ref": { "source_id": "el_image_1" },
+          "content": {
+            "image": {
+              "asset_ref": { "asset_id": "photo_001" },
+              "fit_mode": "cover",
+              "crop_mode": "center",
+              "scaling_intent": "fill_bounds"
+            }
+          },
+          "visibility": "visible",
+          "opacity": 1,
+          "clip_ref": null,
+          "transform_ref": null,
+          "asset_refs": [{ "asset_id": "photo_001", "role": "content" }],
+          "paint_index": 0,
+          "metadata": {},
+          "extensions": {}
+        }
+      ]
+    }
+  ],
+  "capabilities_required": [
+    { "capability": "images", "level": "required" },
+    { "capability": "opacity", "level": "required" }
+  ]
+}

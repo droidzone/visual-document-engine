@@ -1,0 +1,46 @@
+{
+  "rsmo_version": "1.0.0",
+  "document_id": "example-flow-space",
+  "spaces": [
+    {
+      "space_id": "page_1_space",
+      "space_kind": "page",
+      "parent_space_id": "document_space"
+    },
+    {
+      "space_id": "body_flow_space",
+      "space_kind": "container",
+      "parent_space_id": "page_1_space",
+      "source_id": "container_body_flow",
+      "flow_direction": "vertical"
+    }
+  ],
+  "nodes": [
+    {
+      "source_id": "container_body_flow",
+      "source_kind": "container",
+      "space_id": "body_flow_space",
+      "available_space": {
+        "main_axis": "remaining_page_height",
+        "cross_axis": "page_content_width"
+      },
+      "occupied_space": "none",
+      "flow_progression": "sequential"
+    },
+    {
+      "source_id": "el_block_1",
+      "source_kind": "element",
+      "space_id": "body_flow_space",
+      "layout_role": "flow_child",
+      "flow_sequence_index": 0,
+      "available_space": "remaining_after_prior_siblings"
+    },
+    {
+      "source_id": "el_block_2",
+      "source_kind": "element",
+      "space_id": "body_flow_space",
+      "layout_role": "flow_child",
+      "flow_sequence_index": 1
+    }
+  ]
+}

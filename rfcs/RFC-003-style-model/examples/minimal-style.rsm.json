@@ -1,0 +1,21 @@
+{
+  "rsm_version": "1.0.0",
+  "document_id": "550e8400-e29b-41d4-a716-446655440000",
+  "nodes": [
+    {
+      "source_id": "el_text_1",
+      "source_kind": "element",
+      "resolved_style": {
+        "font": {
+          "family": { "token": "font.body" },
+          "size": { "value": "11pt" },
+          "weight": { "value": "normal" }
+        },
+        "color": {
+          "foreground": { "token": "text.primary" }
+        },
+        "visibility": { "mode": "visible" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "rm_version": "1.0.0",
+  "document_id": "550e8400-e29b-41d4-a716-446655440000",
+  "rgm_version": "1.0.0",
+  "geometry": {
+    "nodes": [
+      {
+        "geometry_id": "geom_page_1",
+        "source_id": "page_1",
+        "source_kind": "page",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 595.28,
+          "height": 841.89,
+          "unit": "pt"
+        },
+        "content_box": {
+          "x": 72,
+          "y": 72,
+          "width": 451.28,
+          "height": 697.89,
+          "unit": "pt"
+        }
+      },
+      {
+        "geometry_id": "geom_el_text_1",
+        "source_id": "el_text_1",
+        "source_kind": "element",
+        "bounds": {
+          "x": 72,
+          "y": 144,
+          "width": 451.28,
+          "height": 24,
+          "unit": "pt"
+        },
+        "transform_id": "xfm_identity_page_1"
+      }
+    ],
+    "transforms": [
+      {
+        "transform_id": "xfm_identity_page_1",
+        "kind": "identity",
+        "space_id": "page_1_space"
+      }
+    ],
+    "clips": []
+  },
+  "pages": [
+    {
+      "page_id": "page_1",
+      "geometry_id": "geom_page_1",
+      "paint_order": ["rm_el_text_1"],
+      "nodes": [
+        {
+          "node_id": "rm_el_text_1",
+          "source_id": "el_text_1",
+          "source_kind": "element",
+          "plugin_type": "text_block",
+          "kind": "text",
+          "geometry_ref": { "geometry_id": "geom_el_text_1" },
+          "style_ref": { "source_id": "el_text_1" },
+          "content": {
+            "text": {
+              "resolved_string": "Hello",
+              "typography_ref": { "source_id": "el_text_1" },
+              "alignment": "start",
+              "writing_direction": "ltr"
+            }
+          },
+          "visibility": "visible",
+          "opacity": 1,
+          "clip_ref": null,
+          "transform_ref": { "transform_id": "xfm_identity_page_1" },
+          "asset_refs": [],
+          "paint_index": 0,
+          "metadata": { "label": "Hello" },
+          "extensions": {}
+        }
+      ]
+    }
+  ],
+  "capabilities_required": [
+    { "capability": "text", "level": "required" },
+    { "capability": "opacity", "level": "required" }
+  ]
+}

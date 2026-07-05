@@ -1,0 +1,108 @@
+{
+  "rm_version": "1.0.0",
+  "document_id": "example-multi-page",
+  "rgm_version": "1.0.0",
+  "geometry": {
+    "nodes": [
+      {
+        "geometry_id": "geom_page_1",
+        "source_id": "page_1",
+        "source_kind": "page",
+        "bounds": { "x": 0, "y": 0, "width": 595.28, "height": 841.89, "unit": "pt" }
+      },
+      {
+        "geometry_id": "geom_page_2",
+        "source_id": "page_2",
+        "source_kind": "page",
+        "bounds": { "x": 0, "y": 0, "width": 595.28, "height": 841.89, "unit": "pt" }
+      },
+      {
+        "geometry_id": "geom_p1_text",
+        "source_id": "el_p1_text",
+        "source_kind": "element",
+        "bounds": { "x": 72, "y": 72, "width": 451.28, "height": 24, "unit": "pt" }
+      },
+      {
+        "geometry_id": "geom_p2_text",
+        "source_id": "el_p2_text",
+        "source_kind": "element",
+        "bounds": { "x": 72, "y": 72, "width": 451.28, "height": 24, "unit": "pt" }
+      }
+    ],
+    "transforms": [],
+    "clips": []
+  },
+  "pages": [
+    {
+      "page_id": "page_1",
+      "geometry_id": "geom_page_1",
+      "page_index": 0,
+      "paint_order": ["rm_p1_text"],
+      "nodes": [
+        {
+          "node_id": "rm_p1_text",
+          "source_id": "el_p1_text",
+          "source_kind": "element",
+          "plugin_type": "text_block",
+          "kind": "text",
+          "geometry_ref": { "geometry_id": "geom_p1_text" },
+          "style_ref": { "source_id": "el_p1_text" },
+          "content": {
+            "text": {
+              "resolved_string": "Page 1",
+              "typography_ref": { "source_id": "el_p1_text" },
+              "alignment": "start",
+              "writing_direction": "ltr"
+            }
+          },
+          "visibility": "visible",
+          "opacity": 1,
+          "clip_ref": null,
+          "transform_ref": null,
+          "asset_refs": [],
+          "paint_index": 0,
+          "metadata": {},
+          "extensions": {}
+        }
+      ]
+    },
+    {
+      "page_id": "page_2",
+      "geometry_id": "geom_page_2",
+      "page_index": 1,
+      "paint_order": ["rm_p2_text"],
+      "nodes": [
+        {
+          "node_id": "rm_p2_text",
+          "source_id": "el_p2_text",
+          "source_kind": "element",
+          "plugin_type": "text_block",
+          "kind": "text",
+          "geometry_ref": { "geometry_id": "geom_p2_text" },
+          "style_ref": { "source_id": "el_p2_text" },
+          "content": {
+            "text": {
+              "resolved_string": "Page 2",
+              "typography_ref": { "source_id": "el_p2_text" },
+              "alignment": "start",
+              "writing_direction": "ltr"
+            }
+          },
+          "visibility": "visible",
+          "opacity": 1,
+          "clip_ref": null,
+          "transform_ref": null,
+          "asset_refs": [],
+          "paint_index": 0,
+          "metadata": {},
+          "extensions": {}
+        }
+      ]
+    }
+  ],
+  "capabilities_required": [
+    { "capability": "text", "level": "required" },
+    { "capability": "multi_page", "level": "required" },
+    { "capability": "opacity", "level": "required" }
+  ]
+}

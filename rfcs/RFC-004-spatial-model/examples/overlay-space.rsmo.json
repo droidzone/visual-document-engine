@@ -1,0 +1,54 @@
+{
+  "rsmo_version": "1.0.0",
+  "document_id": "example-overlay-space",
+  "spaces": [
+    {
+      "space_id": "page_1_space",
+      "space_kind": "page",
+      "parent_space_id": "document_space"
+    },
+    {
+      "space_id": "overlay_header_space",
+      "space_kind": "container",
+      "parent_space_id": "page_1_space",
+      "source_id": "container_overlay_header",
+      "overlay_layer": "header",
+      "stacking_context": "overlay_page_band"
+    },
+    {
+      "space_id": "overlay_footer_space",
+      "space_kind": "container",
+      "parent_space_id": "page_1_space",
+      "source_id": "container_overlay_footer",
+      "overlay_layer": "footer",
+      "stacking_context": "overlay_page_band"
+    },
+    {
+      "space_id": "body_flow_space",
+      "space_kind": "container",
+      "parent_space_id": "page_1_space",
+      "source_id": "container_body_flow",
+      "stacking_context": "document_body"
+    }
+  ],
+  "nodes": [
+    {
+      "source_id": "container_overlay_header",
+      "source_kind": "container",
+      "space_id": "overlay_header_space",
+      "stacking_order": "before_body"
+    },
+    {
+      "source_id": "container_body_flow",
+      "source_kind": "container",
+      "space_id": "body_flow_space",
+      "stacking_order": "body"
+    },
+    {
+      "source_id": "container_overlay_footer",
+      "source_kind": "container",
+      "space_id": "overlay_footer_space",
+      "stacking_order": "after_body"
+    }
+  ]
+}

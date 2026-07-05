@@ -1,0 +1,63 @@
+{
+  "rsmo_version": "1.0.0",
+  "document_id": "example-transform-hierarchy",
+  "spaces": [
+    {
+      "space_id": "page_1_space",
+      "space_kind": "page",
+      "parent_space_id": "document_space"
+    },
+    {
+      "space_id": "container_card_space",
+      "space_kind": "container",
+      "parent_space_id": "page_1_space",
+      "source_id": "container_card"
+    },
+    {
+      "space_id": "container_card_transformed",
+      "space_kind": "transformed",
+      "parent_space_id": "container_card_space",
+      "transform_ref": "container_card_transform"
+    },
+    {
+      "space_id": "el_icon_local",
+      "space_kind": "local",
+      "parent_space_id": "container_card_transformed",
+      "source_id": "el_icon"
+    }
+  ],
+  "transforms": [
+    {
+      "transform_id": "container_card_transform",
+      "applied_to_space_id": "container_card_space",
+      "kind": "composite",
+      "components": [
+        { "kind": "translation", "semantic": "offset_from_parent" },
+        { "kind": "rotation", "semantic": "none" },
+        { "kind": "scale", "semantic": "uniform_identity" }
+      ]
+    },
+    {
+      "transform_id": "el_icon_transform",
+      "applied_to_space_id": "el_icon_local",
+      "parent_transform_id": "container_card_transform",
+      "kind": "composite",
+      "components": [
+        { "kind": "rotation", "semantic": "quarter_turn_clockwise" }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "source_id": "container_card",
+      "source_kind": "container",
+      "space_id": "container_card_transformed"
+    },
+    {
+      "source_id": "el_icon",
+      "source_kind": "element",
+      "space_id": "el_icon_local",
+      "transform_id": "el_icon_transform"
+    }
+  ]
+}

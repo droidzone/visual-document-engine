@@ -1,0 +1,20 @@
+{
+  "rcm_version": "1.0.0",
+  "document_id": "example-center",
+  "constraints": [
+    {
+      "constraint_id": "c_center_title",
+      "type": "center",
+      "domain": "spatial",
+      "category": "alignment",
+      "owner": { "kind": "element", "source_id": "el_title" },
+      "targets": [
+        { "kind": "container", "source_id": "container_header" }
+      ],
+      "axis": "horizontal",
+      "priority": "preferred",
+      "strength": "preferred",
+      "enabled": true
+    }
+  ]
+}

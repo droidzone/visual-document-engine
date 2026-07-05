@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "e5f6a7b8-c9d0-1234-ef01-345678901234",
+  "document_version": 1,
+  "metadata": {
+    "title": "Theme reference only",
+    "custom": {}
+  },
+  "theme_ref": {
+    "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "uri": null
+  },
+  "variables": {},
+  "assets": {
+    "asset_font_body": {
+      "kind": "font",
+      "metadata": {
+        "mime_type": "font/ttf",
+        "family_name": "Body"
+      }
+    }
+  },
+  "pages": [],
+  "containers": [],
+  "elements": [],
+  "groups": [],
+  "_note": "Minimal shell showing theme_ref + assets; full document would include pages/elements per minimal-document.json"
+}

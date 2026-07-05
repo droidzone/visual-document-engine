@@ -1,0 +1,650 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "document_version": 3,
+  "metadata": {
+    "title": "Prescription layout",
+    "description": "Example migrated from MyOPIP visual_layout",
+    "author": "Dr Example",
+    "created_at": "2026-07-05T10:00:00Z",
+    "modified_at": "2026-07-05T12:30:00Z",
+    "tags": [
+      "prescription"
+    ],
+    "custom": {
+      "document_type": "prescription",
+      "layout_mode": "canvas"
+    }
+  },
+  "theme_ref": {
+    "id": "theme-prescription-default",
+    "uri": null
+  },
+  "variables": {},
+  "assets": {},
+  "pages": [
+    {
+      "id": "page_1",
+      "label": "Page 1",
+      "layout": {
+        "size": {
+          "width": 595.28,
+          "height": 841.89
+        },
+        "margin": {
+          "top": 72,
+          "right": 72,
+          "bottom": 72,
+          "left": 72
+        },
+        "coordinate_space": {
+          "id": "page_1_space",
+          "origin": "top_left",
+          "unit": "pt",
+          "y_axis": "down"
+        }
+      },
+      "master_page_id": null,
+      "root_container_id": "container_root"
+    }
+  ],
+  "containers": [
+    {
+      "id": "container_root",
+      "page_id": "page_1",
+      "parent_container_id": null,
+      "kind": "absolute",
+      "label": "Root",
+      "layout": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "width": 595.28,
+          "height": 841.89
+        },
+        "coordinate_space": "page_1_space"
+      },
+      "flow_sequence": [],
+      "child_container_ids": [
+        "container_overlay",
+        "container_body_flow"
+      ],
+      "child_element_ids": [],
+      "extensions": {}
+    },
+    {
+      "id": "container_overlay",
+      "page_id": "page_1",
+      "parent_container_id": "container_root",
+      "kind": "overlay",
+      "label": "Overlay band",
+      "layout": {
+        "coordinate_space": "page_1_space"
+      },
+      "flow_sequence": [],
+      "child_container_ids": [],
+      "child_element_ids": [
+        "clinic_logo_1",
+        "doctor_details_1",
+        "page_footer_1"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "container_body_flow",
+      "page_id": "page_1",
+      "parent_container_id": "container_root",
+      "kind": "flow",
+      "label": "Body flow",
+      "layout": {
+        "flow_direction": "vertical",
+        "gap": 12,
+        "coordinate_space": "page_1_space",
+        "position": {
+          "x": 72,
+          "y": 120
+        },
+        "size": {
+          "width": 451.28,
+          "height": null
+        }
+      },
+      "flow_sequence": [
+        "patient_header_1",
+        "diagnosis_1",
+        "medicines_1",
+        "doctor_signature_1"
+      ],
+      "child_container_ids": [],
+      "child_element_ids": [
+        "patient_header_1",
+        "diagnosis_1",
+        "medicines_1",
+        "doctor_signature_1"
+      ],
+      "extensions": {}
+    }
+  ],
+  "elements": [
+    {
+      "id": "clinic_logo_1",
+      "plugin_type": "clinic_logo",
+      "page_id": "page_1",
+      "container_id": "container_overlay",
+      "metadata": {
+        "label": "Clinic logo"
+      },
+      "layout": {
+        "position": {
+          "x": 72,
+          "y": 20
+        },
+        "size": {
+          "width": 80,
+          "height": 52
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 1,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always",
+          "binding_condition": null
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": null
+        },
+        "layout_participation": {
+          "flow": "none",
+          "overlay": {
+            "enabled": true,
+            "repeat": "every_page"
+          }
+        },
+        "pagination": {
+          "keep_together": false,
+          "break_before": "auto",
+          "break_after": "auto"
+        },
+        "interaction": {
+          "lock_aspect_ratio": true,
+          "resizable": true,
+          "draggable": true
+        }
+      },
+      "binding": {
+        "content": {
+          "expression": null,
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {}
+    },
+    {
+      "id": "doctor_details_1",
+      "plugin_type": "doctor_details",
+      "page_id": "page_1",
+      "container_id": "container_overlay",
+      "metadata": {
+        "label": "Doctor details"
+      },
+      "layout": {
+        "position": {
+          "x": 343,
+          "y": 20
+        },
+        "size": {
+          "width": 180,
+          "height": 52
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 1,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always",
+          "binding_condition": null
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": null
+        },
+        "layout_participation": {
+          "flow": "none",
+          "overlay": {
+            "enabled": true,
+            "repeat": "every_page"
+          }
+        },
+        "pagination": {
+          "keep_together": false,
+          "break_before": "auto",
+          "break_after": "auto"
+        },
+        "interaction": {
+          "lock_aspect_ratio": false,
+          "resizable": true,
+          "draggable": true
+        }
+      },
+      "binding": {
+        "content": {
+          "expression": null,
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {}
+    },
+    {
+      "id": "patient_header_1",
+      "plugin_type": "patient_header",
+      "page_id": "page_1",
+      "container_id": "container_body_flow",
+      "metadata": {
+        "label": "Patient header"
+      },
+      "layout": {
+        "position": {
+          "x": 72,
+          "y": 120
+        },
+        "size": {
+          "width": 451.28,
+          "height": 56
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 0,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always",
+          "binding_condition": null
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": null
+        },
+        "layout_participation": {
+          "flow": "in_flow",
+          "overlay": {
+            "enabled": false,
+            "repeat": "none"
+          }
+        },
+        "pagination": {
+          "keep_together": false,
+          "break_before": "auto",
+          "break_after": "auto"
+        },
+        "interaction": {
+          "lock_aspect_ratio": false,
+          "resizable": true,
+          "draggable": true
+        }
+      },
+      "binding": {
+        "content": {
+          "expression": null,
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {
+        "mypip": {
+          "canvas_auto_height": true
+        }
+      }
+    },
+    {
+      "id": "diagnosis_1",
+      "plugin_type": "diagnosis",
+      "page_id": "page_1",
+      "container_id": "container_body_flow",
+      "metadata": {
+        "label": "Diagnosis"
+      },
+      "layout": {
+        "position": {
+          "x": 72,
+          "y": 188
+        },
+        "size": {
+          "width": 451.28,
+          "height": 48
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 0,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always",
+          "binding_condition": null
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": null
+        },
+        "layout_participation": {
+          "flow": "in_flow",
+          "overlay": {
+            "enabled": false,
+            "repeat": "none"
+          }
+        },
+        "pagination": {
+          "keep_together": false,
+          "break_before": "auto",
+          "break_after": "auto"
+        },
+        "interaction": {
+          "lock_aspect_ratio": false,
+          "resizable": true,
+          "draggable": true
+        }
+      },
+      "binding": {
+        "content": {
+          "expression": null,
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {
+        "mypip": {
+          "canvas_auto_height": true
+        }
+      }
+    },
+    {
+      "id": "medicines_1",
+      "plugin_type": "medicines",
+      "page_id": "page_1",
+      "container_id": "container_body_flow",
+      "metadata": {
+        "label": "Medicines"
+      },
+      "layout": {
+        "position": {
+          "x": 72,
+          "y": 248
+        },
+        "size": {
+          "width": 451.28,
+          "height": 150
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 0,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always",
+          "binding_condition": null
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": null
+        },
+        "layout_participation": {
+          "flow": "in_flow",
+          "overlay": {
+            "enabled": false,
+            "repeat": "none"
+          }
+        },
+        "pagination": {
+          "keep_together": true,
+          "break_before": "auto",
+          "break_after": "auto"
+        },
+        "interaction": {
+          "lock_aspect_ratio": false,
+          "resizable": true,
+          "draggable": true
+        }
+      },
+      "binding": {
+        "content": {
+          "expression": null,
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {
+        "mypip": {
+          "canvas_auto_height": true
+        }
+      }
+    },
+    {
+      "id": "doctor_signature_1",
+      "plugin_type": "doctor_signature",
+      "page_id": "page_1",
+      "container_id": "container_body_flow",
+      "metadata": {
+        "label": "Doctor signature"
+      },
+      "layout": {
+        "position": {
+          "x": 404,
+          "y": 604
+        },
+        "size": {
+          "width": 140,
+          "height": 36
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 2,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always",
+          "binding_condition": null
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": "group_signature_row"
+        },
+        "layout_participation": {
+          "flow": "in_flow",
+          "overlay": {
+            "enabled": false,
+            "repeat": "none"
+          }
+        },
+        "pagination": {
+          "keep_together": false,
+          "break_before": "auto",
+          "break_after": "auto"
+        },
+        "interaction": {
+          "lock_aspect_ratio": true,
+          "resizable": true,
+          "draggable": true
+        }
+      },
+      "binding": {
+        "content": {
+          "expression": null,
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {}
+    },
+    {
+      "id": "page_footer_1",
+      "plugin_type": "page_footer",
+      "page_id": "page_1",
+      "container_id": "container_overlay",
+      "metadata": {
+        "label": "Page footer"
+      },
+      "layout": {
+        "position": {
+          "x": 72,
+          "y": 780
+        },
+        "size": {
+          "width": 451.28,
+          "height": 24
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 1,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always",
+          "binding_condition": null
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": null
+        },
+        "layout_participation": {
+          "flow": "none",
+          "overlay": {
+            "enabled": true,
+            "repeat": "every_page"
+          }
+        },
+        "pagination": {
+          "keep_together": false,
+          "break_before": "auto",
+          "break_after": "auto"
+        },
+        "interaction": {
+          "lock_aspect_ratio": false,
+          "resizable": true,
+          "draggable": true
+        }
+      },
+      "binding": {
+        "content": {
+          "expression": null,
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {}
+    }
+  ],
+  "groups": [
+    {
+      "id": "group_signature_row",
+      "label": "Signature row",
+      "element_ids": [
+        "doctor_signature_1"
+      ],
+      "kind": "selection",
+      "behavior": {
+        "pagination": {
+          "keep_together": false
+        },
+        "locked": false
+      }
+    }
+  ]
+}

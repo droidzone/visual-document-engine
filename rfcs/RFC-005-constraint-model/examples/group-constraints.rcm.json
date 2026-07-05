@@ -1,0 +1,21 @@
+{
+  "rcm_version": "1.0.0",
+  "document_id": "example-group-constraints",
+  "constraints": [
+    {
+      "constraint_id": "c_group_keep_together",
+      "type": "contains",
+      "domain": "structural",
+      "category": "relationship",
+      "owner": { "kind": "group", "source_id": "group_signature_row" },
+      "targets": [
+        { "kind": "element", "source_id": "el_sig_label" },
+        { "kind": "element", "source_id": "el_sig_line" }
+      ],
+      "priority": "preferred",
+      "strength": "preferred",
+      "enabled": true,
+      "metadata": { "keep_together": true }
+    }
+  ]
+}

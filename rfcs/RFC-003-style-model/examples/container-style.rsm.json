@@ -1,0 +1,62 @@
+{
+  "rsm_version": "1.0.0",
+  "document_id": "example-container-style",
+  "nodes": [
+    {
+      "source_id": "container_card",
+      "source_kind": "container",
+      "resolved_style": {
+        "background": {
+          "fill": { "token": "SurfaceElevated" }
+        },
+        "border": {
+          "style": { "value": "solid" },
+          "width": { "value": "thin" },
+          "color": { "token": "BorderMuted" },
+          "radius": { "token": "RadiusMedium" }
+        },
+        "spacing": {
+          "padding": {
+            "top": { "token": "SpacingSmall" },
+            "right": { "token": "SpacingSmall" },
+            "bottom": { "token": "SpacingSmall" },
+            "left": { "token": "SpacingSmall" }
+          }
+        }
+      }
+    },
+    {
+      "source_id": "el_card_title",
+      "source_kind": "element",
+      "style_origin": {
+        "layers_applied": ["engine_default", "theme", "container", "element"]
+      },
+      "resolved_style": {
+        "font": {
+          "family": { "token": "PrimaryText" },
+          "weight": { "value": "bold" }
+        },
+        "color": {
+          "foreground": { "token": "PrimaryText" }
+        },
+        "background": {
+          "fill": { "token": "SurfaceElevated" }
+        },
+        "border": {
+          "style": { "value": "solid" },
+          "width": { "value": "thin" },
+          "color": { "token": "BorderMuted" },
+          "radius": { "token": "RadiusMedium" }
+        },
+        "spacing": {
+          "padding": {
+            "top": { "token": "SpacingSmall" },
+            "right": { "token": "SpacingSmall" },
+            "bottom": { "token": "SpacingSmall" },
+            "left": { "token": "SpacingSmall" }
+          }
+        }
+      }
+    }
+  ]
+}

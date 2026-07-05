@@ -1,0 +1,66 @@
+{
+  "rsm_version": "1.0.0",
+  "document_id": "example-catalog-style",
+  "style_catalog_resolved": [
+    {
+      "catalog_id": "style_heading",
+      "label": "Heading",
+      "resolved_style": {
+        "font": {
+          "family": { "token": "HeadingLarge" },
+          "size": { "token": "SpacingLarge" },
+          "weight": { "value": "bold" }
+        },
+        "color": {
+          "foreground": { "token": "PrimaryText" }
+        }
+      }
+    },
+    {
+      "catalog_id": "style_body",
+      "label": "Body",
+      "resolved_style": {
+        "font": {
+          "family": { "token": "PrimaryText" },
+          "size": { "value": "11pt" }
+        },
+        "color": {
+          "foreground": { "token": "PrimaryText" }
+        }
+      }
+    },
+    {
+      "catalog_id": "style_warning",
+      "label": "Warning",
+      "resolved_style": {
+        "color": {
+          "foreground": { "token": "SemanticWarning" },
+          "background": { "token": "SurfaceWarning" }
+        },
+        "border": {
+          "style": { "value": "solid" },
+          "color": { "token": "BorderMuted" }
+        }
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "source_id": "el_title",
+      "source_kind": "element",
+      "style_origin": {
+        "catalog_ref": "style_heading"
+      },
+      "resolved_style": {
+        "font": {
+          "family": { "token": "HeadingLarge" },
+          "size": { "token": "SpacingLarge" },
+          "weight": { "value": "bold" }
+        },
+        "color": {
+          "foreground": { "token": "PrimaryText" }
+        }
+      }
+    }
+  ]
+}

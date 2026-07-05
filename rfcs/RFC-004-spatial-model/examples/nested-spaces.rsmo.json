@@ -1,0 +1,60 @@
+{
+  "rsmo_version": "1.0.0",
+  "document_id": "550e8400-e29b-41d4-a716-446655440000",
+  "spaces": [
+    {
+      "space_id": "document_space",
+      "space_kind": "document",
+      "parent_space_id": "world_space",
+      "origin": "top_left",
+      "unit": "pt",
+      "y_axis": "down"
+    },
+    {
+      "space_id": "page_1_space",
+      "space_kind": "page",
+      "parent_space_id": "document_space",
+      "origin": "top_left",
+      "unit": "pt",
+      "y_axis": "down"
+    },
+    {
+      "space_id": "container_body_flow_space",
+      "space_kind": "container",
+      "parent_space_id": "page_1_space",
+      "source_id": "container_body_flow"
+    },
+    {
+      "space_id": "el_text_1_local",
+      "space_kind": "local",
+      "parent_space_id": "container_body_flow_space",
+      "source_id": "el_text_1"
+    }
+  ],
+  "nodes": [
+    {
+      "source_id": "page_1",
+      "source_kind": "page",
+      "space_id": "page_1_space",
+      "regions": {
+        "content": "unspecified",
+        "padding": "none",
+        "margin": "page_margin",
+        "clip": "none"
+      }
+    },
+    {
+      "source_id": "container_body_flow",
+      "source_kind": "container",
+      "space_id": "container_body_flow_space",
+      "parent_space_id": "page_1_space"
+    },
+    {
+      "source_id": "el_text_1",
+      "source_kind": "element",
+      "space_id": "el_text_1_local",
+      "parent_space_id": "container_body_flow_space",
+      "layout_role": "flow_child"
+    }
+  ]
+}

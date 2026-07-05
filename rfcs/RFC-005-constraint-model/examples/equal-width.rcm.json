@@ -1,0 +1,20 @@
+{
+  "rcm_version": "1.0.0",
+  "document_id": "example-equal-width",
+  "constraints": [
+    {
+      "constraint_id": "c_equal_cols",
+      "type": "equal_width",
+      "domain": "spatial",
+      "category": "size",
+      "owner": { "kind": "container", "source_id": "container_grid_row" },
+      "targets": [
+        { "kind": "element", "source_id": "el_col_a" },
+        { "kind": "element", "source_id": "el_col_b" }
+      ],
+      "priority": "required",
+      "strength": "required",
+      "enabled": true
+    }
+  ]
+}

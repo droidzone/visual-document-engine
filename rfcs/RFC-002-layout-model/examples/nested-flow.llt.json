@@ -1,0 +1,53 @@
+{
+  "llt_version": "1.0.0",
+  "document_id": "d4e5f6a7-b8c9-0123-def0-234567890123",
+  "pages": [
+    {
+      "page_id": "page_1",
+      "root": {
+        "node_type": "container",
+        "source_id": "container_root",
+        "container_kind": "absolute",
+        "children": [
+          {
+            "node_type": "container",
+            "source_id": "container_outer_flow",
+            "container_kind": "flow",
+            "flow_direction": "vertical",
+            "child_ordering": "natural",
+            "children": [
+              {
+                "node_type": "container",
+                "source_id": "container_inner_absolute",
+                "container_kind": "absolute",
+                "child_ordering": "natural",
+                "children": [
+                  {
+                    "node_type": "element",
+                    "source_id": "el_band_a",
+                    "layout_role": "absolute_child",
+                    "layout_participation": {
+                      "flow": "none",
+                      "overlay": { "enabled": false, "repeat": "none" }
+                    },
+                    "sizing_mode": "content"
+                  },
+                  {
+                    "node_type": "element",
+                    "source_id": "el_band_b",
+                    "layout_role": "absolute_child",
+                    "layout_participation": {
+                      "flow": "none",
+                      "overlay": { "enabled": false, "repeat": "none" }
+                    },
+                    "sizing_mode": "content"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

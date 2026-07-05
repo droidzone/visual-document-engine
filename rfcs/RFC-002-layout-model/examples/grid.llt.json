@@ -1,0 +1,58 @@
+{
+  "llt_version": "1.0.0",
+  "document_id": "example-grid-logical",
+  "pages": [
+    {
+      "page_id": "page_1",
+      "root": {
+        "node_type": "container",
+        "source_id": "container_root",
+        "container_kind": "absolute",
+        "children": [
+          {
+            "node_type": "container",
+            "source_id": "container_grid_main",
+            "container_kind": "grid",
+            "grid_definition": {
+              "rows": ["row_header", "row_body"],
+              "columns": ["col_label", "col_value"],
+              "tracks": "implicit"
+            },
+            "cell_assignments": [
+              {
+                "element_id": "el_label",
+                "row": "row_header",
+                "column": "col_label"
+              },
+              {
+                "element_id": "el_value",
+                "row": "row_header",
+                "column": "col_value"
+              }
+            ],
+            "children": [
+              {
+                "node_type": "element",
+                "source_id": "el_label",
+                "layout_role": "grid_cell",
+                "layout_participation": {
+                  "flow": "in_flow",
+                  "overlay": { "enabled": false, "repeat": "none" }
+                }
+              },
+              {
+                "node_type": "element",
+                "source_id": "el_value",
+                "layout_role": "grid_cell",
+                "layout_participation": {
+                  "flow": "in_flow",
+                  "overlay": { "enabled": false, "repeat": "none" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "rcm_version": "1.0.0",
+  "document_id": "example-below",
+  "constraints": [
+    {
+      "constraint_id": "c_below_signature",
+      "type": "below",
+      "domain": "spatial",
+      "category": "position",
+      "owner": { "kind": "element", "source_id": "el_signature" },
+      "targets": [
+        { "kind": "element", "source_id": "el_patient_block" }
+      ],
+      "priority": "required",
+      "strength": "required",
+      "enabled": true
+    }
+  ]
+}

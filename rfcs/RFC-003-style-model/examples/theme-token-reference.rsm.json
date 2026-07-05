@@ -1,0 +1,37 @@
+{
+  "rsm_version": "1.0.0",
+  "document_id": "example-theme-token-reference",
+  "theme_ref": {
+    "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "uri": null
+  },
+  "nodes": [
+    {
+      "source_id": "el_branded_header",
+      "source_kind": "element",
+      "resolved_style": {
+        "font": {
+          "family": { "token": "PrimaryText" },
+          "size": { "token": "HeadingLarge" }
+        },
+        "color": {
+          "foreground": { "token": "PrimaryText" },
+          "background": { "token": "BrandPrimary" }
+        },
+        "border": {
+          "color": { "token": "BorderMuted" }
+        },
+        "spacing": {
+          "padding": {
+            "top": { "token": "SpacingSmall" },
+            "bottom": { "token": "SpacingSmall" }
+          }
+        },
+        "effects": {
+          "opacity": { "value": "1" }
+        }
+      },
+      "unresolved_tokens": []
+    }
+  ]
+}

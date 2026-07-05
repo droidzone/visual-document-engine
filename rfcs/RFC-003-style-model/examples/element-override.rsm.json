@@ -1,0 +1,24 @@
+{
+  "rsm_version": "1.0.0",
+  "document_id": "example-element-override",
+  "nodes": [
+    {
+      "source_id": "el_price",
+      "source_kind": "element",
+      "style_origin": {
+        "catalog_ref": "style_body",
+        "layers_applied": ["engine_default", "theme", "catalog", "element"]
+      },
+      "resolved_style": {
+        "font": {
+          "family": { "token": "PrimaryText" },
+          "size": { "value": "11pt" },
+          "weight": { "value": "bold" }
+        },
+        "color": {
+          "foreground": { "value": "semantic-positive" }
+        }
+      }
+    }
+  ]
+}

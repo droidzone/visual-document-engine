@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+  "document_version": 1,
+  "metadata": {
+    "title": "Two-page report",
+    "description": null,
+    "author": null,
+    "created_at": "2026-07-05T10:00:00Z",
+    "modified_at": "2026-07-05T10:00:00Z",
+    "tags": [],
+    "custom": {}
+  },
+  "theme_ref": {
+    "id": "theme-corporate-a4",
+    "uri": null
+  },
+  "variables": {},
+  "assets": {},
+  "pages": [
+    {
+      "id": "page_1",
+      "label": "Cover",
+      "layout": {
+        "size": {
+          "width": 595.28,
+          "height": 841.89
+        },
+        "margin": {
+          "top": 72,
+          "right": 72,
+          "bottom": 72,
+          "left": 72
+        },
+        "coordinate_space": {
+          "id": "page_1_space",
+          "origin": "top_left",
+          "unit": "pt",
+          "y_axis": "down"
+        }
+      },
+      "master_page_id": null,
+      "root_container_id": "container_p1_root"
+    },
+    {
+      "id": "page_2",
+      "label": "Content",
+      "layout": {
+        "size": {
+          "width": 595.28,
+          "height": 841.89
+        },
+        "margin": {
+          "top": 72,
+          "right": 72,
+          "bottom": 72,
+          "left": 72
+        },
+        "coordinate_space": {
+          "id": "page_2_space",
+          "origin": "top_left",
+          "unit": "pt",
+          "y_axis": "down"
+        }
+      },
+      "master_page_id": null,
+      "root_container_id": "container_p2_root"
+    }
+  ],
+  "containers": [
+    {
+      "id": "container_p1_root",
+      "page_id": "page_1",
+      "parent_container_id": null,
+      "kind": "absolute",
+      "label": "Page 1 root",
+      "layout": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "width": 595.28,
+          "height": 841.89
+        },
+        "coordinate_space": "page_1_space"
+      },
+      "flow_sequence": [],
+      "child_container_ids": [
+        "container_p1_flow"
+      ],
+      "child_element_ids": [],
+      "extensions": {}
+    },
+    {
+      "id": "container_p1_flow",
+      "page_id": "page_1",
+      "parent_container_id": "container_p1_root",
+      "kind": "flow",
+      "label": "Page 1 flow",
+      "layout": {
+        "flow_direction": "vertical",
+        "gap": 12,
+        "coordinate_space": "page_1_space"
+      },
+      "flow_sequence": [
+        "el_cover_title"
+      ],
+      "child_container_ids": [],
+      "child_element_ids": [
+        "el_cover_title"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "container_p2_root",
+      "page_id": "page_2",
+      "parent_container_id": null,
+      "kind": "absolute",
+      "label": "Page 2 root",
+      "layout": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "width": 595.28,
+          "height": 841.89
+        },
+        "coordinate_space": "page_2_space"
+      },
+      "flow_sequence": [],
+      "child_container_ids": [
+        "container_p2_flow"
+      ],
+      "child_element_ids": [],
+      "extensions": {}
+    },
+    {
+      "id": "container_p2_flow",
+      "page_id": "page_2",
+      "parent_container_id": "container_p2_root",
+      "kind": "flow",
+      "label": "Page 2 flow",
+      "layout": {
+        "flow_direction": "vertical",
+        "gap": 12,
+        "coordinate_space": "page_2_space"
+      },
+      "flow_sequence": [
+        "el_body_1"
+      ],
+      "child_container_ids": [],
+      "child_element_ids": [
+        "el_body_1"
+      ],
+      "extensions": {}
+    }
+  ],
+  "elements": [
+    {
+      "id": "el_cover_title",
+      "plugin_type": "text_block",
+      "page_id": "page_1",
+      "container_id": "container_p1_flow",
+      "metadata": {
+        "label": "Title"
+      },
+      "layout": {
+        "position": {
+          "x": 72,
+          "y": 300
+        },
+        "size": {
+          "width": 451.28,
+          "height": 48
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 0,
+        "constraints": []
+      },
+      "style": {
+        "font": {
+          "size": 24,
+          "weight": 700
+        }
+      },
+      "behavior": {
+        "visibility": {
+          "mode": "always"
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": null
+        },
+        "layout_participation": {
+          "flow": "in_flow",
+          "overlay": {
+            "enabled": false,
+            "repeat": "none"
+          }
+        },
+        "pagination": {
+          "keep_together": true
+        },
+        "interaction": {}
+      },
+      "binding": {
+        "content": {
+          "expression": "{{report.title}}",
+          "format": null,
+          "fallback": "Report"
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {}
+    },
+    {
+      "id": "el_body_1",
+      "plugin_type": "text_block",
+      "page_id": "page_2",
+      "container_id": "container_p2_flow",
+      "metadata": {
+        "label": "Body"
+      },
+      "layout": {
+        "position": {
+          "x": 72,
+          "y": 72
+        },
+        "size": {
+          "width": 451.28,
+          "height": 400
+        },
+        "coordinate_space": "page_2_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 0,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always"
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": null
+        },
+        "layout_participation": {
+          "flow": "in_flow",
+          "overlay": {
+            "enabled": false,
+            "repeat": "none"
+          }
+        },
+        "pagination": {
+          "keep_together": false
+        },
+        "interaction": {}
+      },
+      "binding": {
+        "content": {
+          "expression": "{{report.body}}",
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {}
+    }
+  ],
+  "groups": []
+}

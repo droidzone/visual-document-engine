@@ -1,0 +1,95 @@
+{
+  "description": "Illustrates MyOPIP visual_layout v0 input and expected VDE v1.0.0 output after migration §15",
+  "source_mypip_visual_layout_v0": {
+    "page_width_pt": 595.28,
+    "page_height_pt": 841.89,
+    "document_type": "prescription",
+    "version": 1,
+    "elements": [
+      {
+        "id": "medicines_1783144056698_xk9ab",
+        "type": "medicines",
+        "label": "Medicines",
+        "x_pt": 72,
+        "y_pt": 248,
+        "width_pt": 451.28,
+        "height_pt": 150,
+        "is_sticky": false,
+        "position_mode": "absolute",
+        "wrap_through": false,
+        "dont_wrap": true,
+        "stack_order": 0,
+        "margin_top_pt": 0,
+        "margin_bottom_pt": 0,
+        "margin_left_pt": 0,
+        "margin_right_pt": 0,
+        "canvas_auto_height": true
+      },
+      {
+        "id": "doctor_signature_1783144056698_rbevc",
+        "type": "doctor_signature",
+        "label": "Doctor signature",
+        "x_pt": 404,
+        "y_pt": 604,
+        "width_pt": 140,
+        "height_pt": 36,
+        "is_sticky": false,
+        "position_mode": "relative",
+        "wrap_through": false,
+        "dont_wrap": false,
+        "stack_order": 2,
+        "margin_top_pt": 0,
+        "margin_bottom_pt": 0,
+        "margin_left_pt": 0,
+        "margin_right_pt": 0,
+        "lock_aspect_ratio": true
+      }
+    ],
+    "groups": []
+  },
+  "target_vde_document_excerpt": {
+    "schema_version": "1.0.0",
+    "elements": [
+      {
+        "id": "medicines_1783144056698_xk9ab",
+        "plugin_type": "medicines",
+        "layout": {
+          "position": { "x": 72, "y": 248 },
+          "size": { "width": 451.28, "height": 150 },
+          "z_index": 0
+        },
+        "behavior": {
+          "layout_participation": { "flow": "in_flow", "overlay": { "enabled": false, "repeat": "none" } },
+          "pagination": { "keep_together": true }
+        },
+        "extensions": { "mypip": { "canvas_auto_height": true } }
+      },
+      {
+        "id": "doctor_signature_1783144056698_rbevc",
+        "plugin_type": "doctor_signature",
+        "layout": {
+          "position": { "x": 404, "y": 604 },
+          "size": { "width": 140, "height": 36 },
+          "z_index": 2
+        },
+        "behavior": {
+          "layout_participation": { "flow": "in_flow", "overlay": { "enabled": false, "repeat": "none" } },
+          "interaction": { "lock_aspect_ratio": true }
+        }
+      }
+    ],
+    "containers": {
+      "container_root": { "child_container_ids": ["container_overlay", "container_body_flow"] },
+      "container_overlay": { "kind": "overlay", "child_element_ids": [] },
+      "container_body_flow": {
+        "flow_sequence": ["medicines_1783144056698_xk9ab", "doctor_signature_1783144056698_rbevc"]
+      }
+    },
+    "metadata": {
+      "custom": {
+        "document_type": "prescription",
+        "mypip_visual_layout_version": 1
+      }
+    }
+  }
+}

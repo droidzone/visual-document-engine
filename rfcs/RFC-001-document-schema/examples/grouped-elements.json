@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+  "document_version": 1,
+  "metadata": {
+    "title": "Grouped trailing row",
+    "custom": {}
+  },
+  "theme_ref": {
+    "id": null,
+    "uri": null
+  },
+  "variables": {},
+  "assets": {},
+  "pages": [
+    {
+      "id": "page_1",
+      "label": "Page 1",
+      "layout": {
+        "size": {
+          "width": 595.28,
+          "height": 841.89
+        },
+        "margin": {
+          "top": 72,
+          "right": 72,
+          "bottom": 72,
+          "left": 72
+        },
+        "coordinate_space": {
+          "id": "page_1_space",
+          "origin": "top_left",
+          "unit": "pt",
+          "y_axis": "down"
+        }
+      },
+      "master_page_id": null,
+      "root_container_id": "container_root"
+    }
+  ],
+  "containers": [
+    {
+      "id": "container_root",
+      "page_id": "page_1",
+      "parent_container_id": null,
+      "kind": "absolute",
+      "label": "Root",
+      "layout": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "width": 595.28,
+          "height": 841.89
+        },
+        "coordinate_space": "page_1_space"
+      },
+      "flow_sequence": [],
+      "child_container_ids": [
+        "container_body_flow"
+      ],
+      "child_element_ids": [],
+      "extensions": {}
+    },
+    {
+      "id": "container_body_flow",
+      "page_id": "page_1",
+      "parent_container_id": "container_root",
+      "kind": "flow",
+      "label": "Flow",
+      "layout": {
+        "flow_direction": "vertical",
+        "gap": 12,
+        "coordinate_space": "page_1_space"
+      },
+      "flow_sequence": [
+        "el_qr",
+        "el_sig",
+        "el_seal"
+      ],
+      "child_container_ids": [],
+      "child_element_ids": [
+        "el_qr",
+        "el_sig",
+        "el_seal"
+      ],
+      "extensions": {}
+    }
+  ],
+  "elements": [
+    {
+      "id": "el_qr",
+      "plugin_type": "qr_verification",
+      "page_id": "page_1",
+      "container_id": "container_body_flow",
+      "metadata": {
+        "label": "QR"
+      },
+      "layout": {
+        "position": {
+          "x": 292,
+          "y": 640
+        },
+        "size": {
+          "width": 72,
+          "height": 72
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 0,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always"
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": "group_trailing_row"
+        },
+        "layout_participation": {
+          "flow": "in_flow",
+          "overlay": {
+            "enabled": false,
+            "repeat": "none"
+          }
+        },
+        "pagination": {
+          "keep_together": false
+        },
+        "interaction": {}
+      },
+      "binding": {
+        "content": {
+          "expression": null,
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {}
+    },
+    {
+      "id": "el_sig",
+      "plugin_type": "doctor_signature",
+      "page_id": "page_1",
+      "container_id": "container_body_flow",
+      "metadata": {
+        "label": "Signature"
+      },
+      "layout": {
+        "position": {
+          "x": 404,
+          "y": 640
+        },
+        "size": {
+          "width": 140,
+          "height": 36
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 0,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always"
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": "group_trailing_row"
+        },
+        "layout_participation": {
+          "flow": "in_flow",
+          "overlay": {
+            "enabled": false,
+            "repeat": "none"
+          }
+        },
+        "pagination": {
+          "keep_together": false
+        },
+        "interaction": {
+          "lock_aspect_ratio": true
+        }
+      },
+      "binding": {
+        "content": {
+          "expression": null,
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {}
+    },
+    {
+      "id": "el_seal",
+      "plugin_type": "doctor_seal",
+      "page_id": "page_1",
+      "container_id": "container_body_flow",
+      "metadata": {
+        "label": "Seal"
+      },
+      "layout": {
+        "position": {
+          "x": 376,
+          "y": 680
+        },
+        "size": {
+          "width": 168,
+          "height": 56
+        },
+        "coordinate_space": "page_1_space",
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "z_index": 0,
+        "constraints": []
+      },
+      "style": {},
+      "behavior": {
+        "visibility": {
+          "mode": "always"
+        },
+        "locked": false,
+        "selection": {
+          "selectable": true,
+          "primary_group_id": "group_trailing_row"
+        },
+        "layout_participation": {
+          "flow": "in_flow",
+          "overlay": {
+            "enabled": false,
+            "repeat": "none"
+          }
+        },
+        "pagination": {
+          "keep_together": false
+        },
+        "interaction": {
+          "lock_aspect_ratio": true
+        }
+      },
+      "binding": {
+        "content": {
+          "expression": null,
+          "format": null,
+          "fallback": ""
+        },
+        "visibility": {
+          "condition": null
+        },
+        "variables": {},
+        "formatting": {}
+      },
+      "extensions": {}
+    }
+  ],
+  "groups": [
+    {
+      "id": "group_trailing_row",
+      "label": "Trailing row",
+      "element_ids": [
+        "el_qr",
+        "el_sig",
+        "el_seal"
+      ],
+      "kind": "layout",
+      "behavior": {
+        "pagination": {
+          "keep_together": true
+        },
+        "locked": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "rcm_version": "1.0.0",
+  "document_id": "example-page-constraints",
+  "constraints": [
+    {
+      "constraint_id": "c_header_band",
+      "type": "inside",
+      "domain": "document",
+      "category": "relationship",
+      "owner": { "kind": "page", "source_id": "page_1" },
+      "targets": [
+        { "kind": "container", "source_id": "container_overlay_header" },
+        { "token": "HeaderBand" }
+      ],
+      "priority": "required",
+      "strength": "required",
+      "enabled": true
+    },
+    {
+      "constraint_id": "c_footer_band",
+      "type": "inside",
+      "domain": "document",
+      "category": "relationship",
+      "owner": { "kind": "page", "source_id": "page_1" },
+      "targets": [
+        { "kind": "container", "source_id": "container_overlay_footer" },
+        { "token": "FooterRegion" }
+      ],
+      "priority": "preferred",
+      "strength": "preferred",
+      "enabled": true
+    }
+  ]
+}

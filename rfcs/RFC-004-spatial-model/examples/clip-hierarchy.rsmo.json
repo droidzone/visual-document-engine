@@ -1,0 +1,63 @@
+{
+  "rsmo_version": "1.0.0",
+  "document_id": "example-clip-hierarchy",
+  "spaces": [
+    {
+      "space_id": "page_1_space",
+      "space_kind": "page",
+      "parent_space_id": "document_space"
+    },
+    {
+      "space_id": "container_clip_parent_space",
+      "space_kind": "container",
+      "parent_space_id": "page_1_space",
+      "source_id": "container_clip_parent"
+    },
+    {
+      "space_id": "container_clip_child_space",
+      "space_kind": "container",
+      "parent_space_id": "container_clip_parent_space",
+      "source_id": "container_clip_child"
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": "clip_parent",
+      "space_id": "container_clip_parent_space",
+      "clip_region": "padding_box",
+      "overflow_mode": "hidden",
+      "inherits_from": null
+    },
+    {
+      "clip_id": "clip_child",
+      "space_id": "container_clip_child_space",
+      "clip_region": "content_box",
+      "overflow_mode": "hidden",
+      "inherits_from": "clip_parent"
+    }
+  ],
+  "nodes": [
+    {
+      "source_id": "container_clip_parent",
+      "source_kind": "container",
+      "space_id": "container_clip_parent_space",
+      "clip_id": "clip_parent",
+      "regions": {
+        "clip": "clip_parent"
+      }
+    },
+    {
+      "source_id": "container_clip_child",
+      "source_kind": "container",
+      "space_id": "container_clip_child_space",
+      "clip_id": "clip_child",
+      "nested_clip": true
+    },
+    {
+      "source_id": "el_overflow_content",
+      "source_kind": "element",
+      "space_id": "container_clip_child_space",
+      "clip_id": "clip_child"
+    }
+  ]
+}

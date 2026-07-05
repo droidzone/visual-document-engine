@@ -1,0 +1,92 @@
+{
+  "_comment": "Nested flow container: outer flow holds inner absolute region",
+  "schema_version": "1.0.0",
+  "document_id": "d4e5f6a7-b8c9-0123-def0-234567890123",
+  "document_version": 1,
+  "metadata": { "title": "Container nesting example", "custom": {} },
+  "theme_ref": { "id": null, "uri": null },
+  "variables": {},
+  "assets": {},
+  "pages": [
+    {
+      "id": "page_1",
+      "label": "Page 1",
+      "layout": {
+        "size": { "width": 595.28, "height": 841.89 },
+        "margin": { "top": 72, "right": 72, "bottom": 72, "left": 72 },
+        "coordinate_space": { "id": "page_1_space", "origin": "top_left", "unit": "pt", "y_axis": "down" }
+      },
+      "master_page_id": null,
+      "root_container_id": "container_root"
+    }
+  ],
+  "containers": [
+    {
+      "id": "container_root",
+      "page_id": "page_1",
+      "parent_container_id": null,
+      "kind": "absolute",
+      "label": "Root",
+      "layout": { "position": { "x": 0, "y": 0 }, "size": { "width": 595.28, "height": 841.89 }, "coordinate_space": "page_1_space" },
+      "flow_sequence": [],
+      "child_container_ids": ["container_outer_flow"],
+      "child_element_ids": [],
+      "extensions": {}
+    },
+    {
+      "id": "container_outer_flow",
+      "page_id": "page_1",
+      "parent_container_id": "container_root",
+      "kind": "flow",
+      "label": "Outer flow",
+      "layout": { "flow_direction": "vertical", "gap": 16, "coordinate_space": "page_1_space" },
+      "flow_sequence": [],
+      "child_container_ids": ["container_inner_absolute"],
+      "child_element_ids": [],
+      "extensions": {}
+    },
+    {
+      "id": "container_inner_absolute",
+      "page_id": "page_1",
+      "parent_container_id": "container_outer_flow",
+      "kind": "absolute",
+      "label": "Inner absolute band",
+      "layout": {
+        "position": { "x": 72, "y": 200 },
+        "size": { "width": 451.28, "height": 120 },
+        "coordinate_space": "page_1_space"
+      },
+      "flow_sequence": [],
+      "child_container_ids": [],
+      "child_element_ids": ["el_band_a", "el_band_b"],
+      "extensions": {}
+    }
+  ],
+  "elements": [
+    {
+      "id": "el_band_a",
+      "plugin_type": "text_block",
+      "page_id": "page_1",
+      "container_id": "container_inner_absolute",
+      "metadata": { "label": "Band A" },
+      "layout": { "position": { "x": 0, "y": 0 }, "size": { "width": 200, "height": 24 }, "coordinate_space": "page_1_space", "margin": { "top": 0, "right": 0, "bottom": 0, "left": 0 }, "z_index": 0, "constraints": [] },
+      "style": {},
+      "behavior": { "visibility": { "mode": "always" }, "locked": false, "selection": { "selectable": true, "primary_group_id": null }, "layout_participation": { "flow": "none", "overlay": { "enabled": false, "repeat": "none" } }, "pagination": { "keep_together": false }, "interaction": {} },
+      "binding": { "content": { "expression": null, "format": null, "fallback": "A" }, "visibility": { "condition": null }, "variables": {}, "formatting": {} },
+      "extensions": {}
+    },
+    {
+      "id": "el_band_b",
+      "plugin_type": "text_block",
+      "page_id": "page_1",
+      "container_id": "container_inner_absolute",
+      "metadata": { "label": "Band B" },
+      "layout": { "position": { "x": 220, "y": 0 }, "size": { "width": 200, "height": 24 }, "coordinate_space": "page_1_space", "margin": { "top": 0, "right": 0, "bottom": 0, "left": 0 }, "z_index": 0, "constraints": [] },
+      "style": {},
+      "behavior": { "visibility": { "mode": "always" }, "locked": false, "selection": { "selectable": true, "primary_group_id": null }, "layout_participation": { "flow": "none", "overlay": { "enabled": false, "repeat": "none" } }, "pagination": { "keep_together": false }, "interaction": {} },
+      "binding": { "content": { "expression": null, "format": null, "fallback": "B" }, "visibility": { "condition": null }, "variables": {}, "formatting": {} },
+      "extensions": {}
+    }
+  ],
+  "groups": []
+}

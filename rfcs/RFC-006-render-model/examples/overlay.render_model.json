@@ -1,0 +1,106 @@
+{
+  "rm_version": "1.0.0",
+  "document_id": "example-overlay",
+  "rgm_version": "1.0.0",
+  "geometry": {
+    "nodes": [
+      {
+        "geometry_id": "geom_page_1",
+        "source_id": "page_1",
+        "source_kind": "page",
+        "bounds": { "x": 0, "y": 0, "width": 595.28, "height": 841.89, "unit": "pt" }
+      },
+      {
+        "geometry_id": "geom_body_1",
+        "source_id": "el_body_1",
+        "source_kind": "element",
+        "bounds": { "x": 72, "y": 120, "width": 451.28, "height": 400, "unit": "pt" }
+      },
+      {
+        "geometry_id": "geom_header_1",
+        "source_id": "el_header_1",
+        "source_kind": "element",
+        "bounds": { "x": 72, "y": 20, "width": 451.28, "height": 52, "unit": "pt" }
+      }
+    ],
+    "transforms": [],
+    "clips": [
+      {
+        "clip_id": "clip_page_margin",
+        "geometry_id": "geom_page_1",
+        "kind": "rect",
+        "inset": { "top": 72, "right": 72, "bottom": 72, "left": 72, "unit": "pt" }
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page_id": "page_1",
+      "geometry_id": "geom_page_1",
+      "stacking_layers": [
+        { "layer_id": "layer_body", "z_base": 0 },
+        { "layer_id": "layer_overlay", "z_base": 100 }
+      ],
+      "paint_order": ["rm_body_1", "rm_header_1"],
+      "nodes": [
+        {
+          "node_id": "rm_body_1",
+          "source_id": "el_body_1",
+          "source_kind": "element",
+          "plugin_type": "text_block",
+          "kind": "text",
+          "geometry_ref": { "geometry_id": "geom_body_1" },
+          "style_ref": { "source_id": "el_body_1" },
+          "content": {
+            "text": {
+              "resolved_string": "Body content",
+              "typography_ref": { "source_id": "el_body_1" },
+              "alignment": "start",
+              "writing_direction": "ltr"
+            }
+          },
+          "visibility": "visible",
+          "opacity": 1,
+          "clip_ref": { "clip_id": "clip_page_margin" },
+          "transform_ref": null,
+          "asset_refs": [],
+          "paint_index": 0,
+          "stacking_layer_id": "layer_body",
+          "metadata": {},
+          "extensions": {}
+        },
+        {
+          "node_id": "rm_header_1",
+          "source_id": "el_header_1",
+          "source_kind": "element",
+          "plugin_type": "text_block",
+          "kind": "text",
+          "geometry_ref": { "geometry_id": "geom_header_1" },
+          "style_ref": { "source_id": "el_header_1" },
+          "content": {
+            "text": {
+              "resolved_string": "Header — repeats every page",
+              "typography_ref": { "source_id": "el_header_1" },
+              "alignment": "start",
+              "writing_direction": "ltr"
+            }
+          },
+          "visibility": "visible",
+          "opacity": 1,
+          "clip_ref": null,
+          "transform_ref": null,
+          "asset_refs": [],
+          "paint_index": 1,
+          "stacking_layer_id": "layer_overlay",
+          "metadata": { "overlay_repeat": "every_page" },
+          "extensions": {}
+        }
+      ]
+    }
+  ],
+  "capabilities_required": [
+    { "capability": "text", "level": "required" },
+    { "capability": "clip", "level": "required" },
+    { "capability": "opacity", "level": "required" }
+  ]
+}

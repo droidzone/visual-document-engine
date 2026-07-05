@@ -1,0 +1,100 @@
+{
+  "rm_version": "1.0.0",
+  "document_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "rgm_version": "1.0.0",
+  "geometry": {
+    "nodes": [
+      {
+        "geometry_id": "geom_page_1",
+        "source_id": "page_1",
+        "source_kind": "page",
+        "bounds": { "x": 0, "y": 0, "width": 595.28, "height": 841.89, "unit": "pt" },
+        "content_box": { "x": 72, "y": 72, "width": 451.28, "height": 697.89, "unit": "pt" }
+      },
+      {
+        "geometry_id": "geom_clinic_logo_1",
+        "source_id": "clinic_logo_1",
+        "source_kind": "element",
+        "bounds": { "x": 72, "y": 20, "width": 80, "height": 52, "unit": "pt" }
+      },
+      {
+        "geometry_id": "geom_medicines_1",
+        "source_id": "medicines_1",
+        "source_kind": "element",
+        "bounds": { "x": 72, "y": 248, "width": 451.28, "height": 150, "unit": "pt" }
+      }
+    ],
+    "transforms": [],
+    "clips": []
+  },
+  "pages": [
+    {
+      "page_id": "page_1",
+      "geometry_id": "geom_page_1",
+      "paint_order": [
+        "rm_medicines_1",
+        "rm_clinic_logo_1"
+      ],
+      "nodes": [
+        {
+          "node_id": "rm_medicines_1",
+          "source_id": "medicines_1",
+          "source_kind": "element",
+          "plugin_type": "medicines",
+          "kind": "group",
+          "geometry_ref": { "geometry_id": "geom_medicines_1" },
+          "style_ref": { "source_id": "medicines_1" },
+          "content": {
+            "plugin": {
+              "plugin_type": "medicines",
+              "resolved_payload": {
+                "rows": [
+                  { "name": "Paracetamol 500mg", "dose": "1-0-1", "duration": "5 days" }
+                ]
+              }
+            }
+          },
+          "visibility": "visible",
+          "opacity": 1,
+          "clip_ref": null,
+          "transform_ref": null,
+          "asset_refs": [],
+          "paint_index": 0,
+          "metadata": { "label": "Medicines", "keep_together": true },
+          "extensions": {}
+        },
+        {
+          "node_id": "rm_clinic_logo_1",
+          "source_id": "clinic_logo_1",
+          "source_kind": "element",
+          "plugin_type": "clinic_logo",
+          "kind": "image",
+          "geometry_ref": { "geometry_id": "geom_clinic_logo_1" },
+          "style_ref": { "source_id": "clinic_logo_1" },
+          "content": {
+            "image": {
+              "asset_ref": { "asset_id": "asset_clinic_logo" },
+              "fit_mode": "contain",
+              "crop_mode": "none",
+              "scaling_intent": "lock_aspect_ratio"
+            }
+          },
+          "visibility": "visible",
+          "opacity": 1,
+          "clip_ref": null,
+          "transform_ref": null,
+          "asset_refs": [{ "asset_id": "asset_clinic_logo", "role": "content" }],
+          "paint_index": 1,
+          "metadata": { "label": "Clinic logo", "overlay_repeat": "every_page" },
+          "extensions": {}
+        }
+      ]
+    }
+  ],
+  "capabilities_required": [
+    { "capability": "text", "level": "required" },
+    { "capability": "images", "level": "required" },
+    { "capability": "opacity", "level": "required" },
+    { "capability": "plugin_content", "level": "required" }
+  ]
+}

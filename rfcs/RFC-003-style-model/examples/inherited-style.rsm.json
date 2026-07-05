@@ -1,0 +1,54 @@
+{
+  "rsm_version": "1.0.0",
+  "document_id": "example-inherited-style",
+  "nodes": [
+    {
+      "source_id": "container_body_flow",
+      "source_kind": "container",
+      "resolved_style": {
+        "font": {
+          "family": { "token": "font.body" },
+          "size": { "value": "11pt" },
+          "line_height": { "value": "1.35" }
+        },
+        "color": {
+          "foreground": { "token": "text.primary" }
+        }
+      }
+    },
+    {
+      "source_id": "el_paragraph_1",
+      "source_kind": "element",
+      "style_origin": {
+        "layers_applied": ["engine_default", "theme", "container", "plugin_default", "element"]
+      },
+      "resolved_style": {
+        "font": {
+          "family": { "token": "font.body" },
+          "size": { "value": "11pt" },
+          "line_height": { "value": "1.35" }
+        },
+        "color": {
+          "foreground": { "token": "text.primary" }
+        }
+      }
+    },
+    {
+      "source_id": "el_emphasis_1",
+      "source_kind": "element",
+      "style_origin": {
+        "layers_applied": ["engine_default", "theme", "container", "plugin_default", "element"]
+      },
+      "resolved_style": {
+        "font": {
+          "family": { "token": "font.body" },
+          "size": { "value": "11pt" },
+          "weight": { "value": "bold" }
+        },
+        "color": {
+          "foreground": { "token": "text.primary" }
+        }
+      }
+    }
+  ]
+}

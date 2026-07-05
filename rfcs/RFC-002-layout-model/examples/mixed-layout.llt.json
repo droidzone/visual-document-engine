@@ -1,0 +1,80 @@
+{
+  "llt_version": "1.0.0",
+  "document_id": "example-mixed-layout",
+  "pages": [
+    {
+      "page_id": "page_1",
+      "root": {
+        "node_type": "container",
+        "source_id": "container_root",
+        "container_kind": "absolute",
+        "children": [
+          {
+            "node_type": "container",
+            "source_id": "container_overlay",
+            "container_kind": "overlay",
+            "overlay_scope": "page",
+            "repeat_policy": "per_page",
+            "children": [
+              {
+                "node_type": "element",
+                "source_id": "el_header",
+                "layout_role": "overlay_child",
+                "layout_participation": {
+                  "flow": "none",
+                  "overlay": { "enabled": true, "repeat": "every_page" }
+                }
+              }
+            ]
+          },
+          {
+            "node_type": "container",
+            "source_id": "container_body_flow",
+            "container_kind": "flow",
+            "flow_direction": "vertical",
+            "child_ordering": "flow_sequence",
+            "children": [
+              {
+                "node_type": "container",
+                "source_id": "container_flex_toolbar",
+                "container_kind": "flex",
+                "flex_definition": {
+                  "main_axis": "horizontal",
+                  "cross_alignment": "center"
+                },
+                "children": [
+                  {
+                    "node_type": "element",
+                    "source_id": "el_btn_1",
+                    "layout_role": "flex_item"
+                  },
+                  {
+                    "node_type": "element",
+                    "source_id": "el_btn_2",
+                    "layout_role": "flex_item"
+                  }
+                ]
+              },
+              {
+                "node_type": "container",
+                "source_id": "container_grid_table",
+                "container_kind": "grid",
+                "grid_definition": {
+                  "rows": ["r1", "r2"],
+                  "columns": ["c1", "c2"]
+                },
+                "children": [
+                  {
+                    "node_type": "element",
+                    "source_id": "el_cell_1",
+                    "layout_role": "grid_cell"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

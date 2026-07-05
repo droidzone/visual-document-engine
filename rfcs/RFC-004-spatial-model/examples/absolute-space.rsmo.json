@@ -1,0 +1,40 @@
+{
+  "rsmo_version": "1.0.0",
+  "document_id": "example-absolute-space",
+  "spaces": [
+    {
+      "space_id": "page_1_space",
+      "space_kind": "page",
+      "parent_space_id": "document_space"
+    },
+    {
+      "space_id": "absolute_root_space",
+      "space_kind": "container",
+      "parent_space_id": "page_1_space",
+      "source_id": "container_root",
+      "positioning_mode": "absolute"
+    },
+    {
+      "space_id": "el_logo_local",
+      "space_kind": "local",
+      "parent_space_id": "absolute_root_space",
+      "source_id": "el_logo",
+      "positioning_mode": "absolute"
+    }
+  ],
+  "nodes": [
+    {
+      "source_id": "container_root",
+      "source_kind": "container",
+      "space_id": "absolute_root_space",
+      "available_space": "page_content_area"
+    },
+    {
+      "source_id": "el_logo",
+      "source_kind": "element",
+      "space_id": "el_logo_local",
+      "layout_role": "absolute_child",
+      "spatial_relationship": "independent_siblings"
+    }
+  ]
+}
